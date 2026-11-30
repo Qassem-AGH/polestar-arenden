@@ -2,9 +2,9 @@
 
 ## Om företaget
 
-[Skriv med egna ord: vad Polestar gör, var de finns och hur service fungerar för deras bilar.]
+[3–5 meningar med egna ord.]
 
-## Källor
+Källor:
 
 - [Polestar invigde huvudkontoret i Göteborg](https://www.media.volvocars.com/uk/en-gb/media/pressreleases/239741/polestar-inaugurates-new-headquarters-in-sweden)
 - [Polestar: serviceställen](https://www.polestar.com/se/owning-a-polestar/service-points/)
@@ -12,35 +12,21 @@
 
 ## Intressenter
 
-| Intressent | Vad de vill | Använder systemet? |
-|---|---|---|
-| [namn] | [behov] | Ja / Nej |
+- [namn]: [vad de vill]
 
 ## Personas
 
-### Persona 1: [namn], verkstadsrådgivare
+### [namn], verkstadsrådgivare
 
-- **Roll:**
-- **Bakgrund:**
-- **Mål:**
-- **Frustrationer i dag:**
-- **Vad hen behöver av systemet:**
+[2–4 meningar: vem hen är, vad hen vill och vad som är jobbigt i dag.]
 
-### Persona 2: [namn], handläggare på Polestar
+### [namn], handläggare på Polestar
 
-- **Roll:**
-- **Bakgrund:**
-- **Mål:**
-- **Frustrationer i dag:**
-- **Vad hen behöver av systemet:**
+[2–4 meningar.]
 
-### Persona 3: [namn], teamledare på Polestar
+### [namn], teamledare på Polestar
 
-- **Roll:**
-- **Bakgrund:**
-- **Mål:**
-- **Frustrationer i dag:**
-- **Vad hen behöver av systemet:**
+[2–4 meningar.]
 
 ## Problemet i en mening
 
@@ -48,11 +34,11 @@
 
 ## Scope
 
-### Med i lösningen
+**Med:**
 
 -
 
-### Inte med i lösningen
+**Inte med:**
 
 - Riktiga betalningar (belopp är bara siffror)
 - Riktiga chassinummer och bilar (allt är påhittat)
