@@ -43,7 +43,7 @@ Johan har varit teamledare för kundärenden på Polestar i 8 år. Han vill föl
 
 ## Problemet i en mening
 
-[En mening.]
+I dag hanteras ärenden om garanti och goodwill via mejl och telefon mellan verkstäderna och Polestar, vilket gör att besluten blir olika, att det är svårt att följa ärendena och att Polestar inte kan se mönster.
 
 ## Scope
 
