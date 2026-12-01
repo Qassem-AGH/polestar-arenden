@@ -10,4 +10,4 @@ Vad jag använde AI till och vad jag gjorde själv.
 ## 2026-12-01
 
 - **AI:** språkhjälp och små ändringar i mina kundfrågor, och förslag på checklistor till issues.
-- **Själv:** skapade issues.
+- **Själv:** skapade issues och skrev innehållet i 01-foretaget.
