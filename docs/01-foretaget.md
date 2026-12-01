@@ -47,12 +47,21 @@ I dag hanteras ärenden om garanti och goodwill via mejl och telefon mellan verk
 
 ## Scope
 
+Projektet handlar om ärenden om garanti och goodwill, om beslut och om uppföljning. Det handlar inte om att driva verkstäder eller utföra service.
+
 **Med:**
 
--
+- Verkstaden skapar ärenden om garanti och goodwill och skickar dem till Polestar.
+- Handläggaren granskar ärendet och beslutar att godkänna eller avslå, med en motivering.
+- Verkstaden och Polestar kan följa ärendets status.
+- Systemet sparar historiken för ärenden och beslut.
+- Inloggning med olika behörigheter för varje roll, så att varje användare bara ser den data som hen får se.
+- Teamledaren kan se hur lång tid besluten tar och en enkel översikt över vilka fel som är vanligast.
 
 **Inte med:**
 
-- Riktiga betalningar (belopp är bara siffror)
-- Riktiga chassinummer och bilar (allt är påhittat)
+- Riktiga betalningar eller överföringar av pengar (belopp är bara siffror)
+- Riktiga bilar, chassinummer eller kunder (allt är påhittat)
 - Inloggning för bilägaren
+- Bokning av servicetider eller fördelning av arbete till mekaniker på verkstaden
+- Reparationer eller automatisk felsökning av bilar
