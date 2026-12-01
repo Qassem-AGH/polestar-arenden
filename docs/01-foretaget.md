@@ -18,7 +18,14 @@ Källor:
 
 ## Intressenter
 
-- [namn]: [vad de vill]
+Intressenter är alla personer och organisationer som påverkas av systemet eller dess beslut, oavsett om de använder det direkt eller inte.
+
+- **Verkstadsrådgivare** (servicerådgivare eller servicetekniker, använder systemet): vill enkelt skicka ärenden om garanti eller goodwill till Polestar, med den information som behövs för beslutet.
+- **Handläggare på Polestar** (använder systemet): vill få tydlig och komplett information om ärendena för att kunna fatta snabba och rättvisa beslut om att godkänna eller avslå.
+- **Teamledare på Polestar** (använder systemet): vill följa handläggarnas beslut och se hur lång tid varje beslut tar, så att arbetet blir effektivt.
+- **Kunden, bilägaren** (använder inte systemet): vill veta om reparationen täcks av garanti eller goodwill och slippa vänta länge på beslutet.
+- **Polestar som företag** (använder inte systemet direkt): vill att besluten om garanti och goodwill blir mer lika, och vill se mönster för att förstå orsakerna till återkommande ärenden och kostnader.
+- **Verkstadsföretaget** (använder systemet genom sina anställda): vill få tydliga och snabba beslut från Polestar, så att de kan informera kunden och fortsätta med reparationen.
 
 ## Personas
 
