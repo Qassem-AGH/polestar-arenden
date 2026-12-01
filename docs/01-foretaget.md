@@ -2,7 +2,13 @@
 
 ## Om företaget
 
-[3–5 meningar med egna ord.]
+Polestar är ett svenskt företag som designar och tillverkar elbilar. Företaget fokuserar på modern teknik, prestanda och hållbarhet. Huvudkontoret ligger i Göteborg. Bilarna säljs till stor del digitalt, via Polestars webbplats.
+
+Polestar har inga egna verkstäder. Service och reparationer görs i stället på auktoriserade serviceställen i samarbete med Volvo Cars.
+
+Samarbetet gör att Polestar kan använda ett stort servicenätverk som redan finns, i stället för att bygga ett eget. Det sänker kostnaderna, gör det lättare att växa och ger kunderna pålitlig service. På så sätt kan Polestar fokusera på att utveckla bilar, teknik och marknadsföring.
+
+Eftersom verkstäderna tillhör andra företag kan vårt system inte bara vara för Polestar. Det måste också omfatta de auktoriserade verkstäderna, eftersom de är en viktig del av service och reparationer för kunderna. Verkstäderna behöver kommunicera med Polestar för att få beslut om garanti och goodwill.
 
 Källor:
 
