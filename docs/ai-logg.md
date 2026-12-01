@@ -1,8 +1,13 @@
 # AI-logg
 
-Här skriver jag vad jag använde AI till och vad jag ändrade eller gjorde själv.
+Vad jag använde AI till och vad jag gjorde själv.
 
 ## 2026-11-30
 
-- **AI användes till:** förklaring av uppgiften och casen på arabiska, samt förslag på mappstruktur och mallar med rubriker för docs-filerna.
-- **Vad jag gjorde själv:**
+- **AI:** mallar för docs-filerna och hjälp med inställningar i GitHub Project.
+- **Själv:** valde case, skapade repot, filerna och GitHub Project.
+
+## 2026-12-01
+
+- **AI:** språkhjälp och små ändringar i mina kundfrågor, och förslag på checklistor till issues.
+- **Själv:** skapade issues.
