@@ -29,17 +29,17 @@ Intressenter är alla personer och organisationer som påverkas av systemet elle
 
 ## Personas
 
-### [namn], verkstadsrådgivare
+### Erik Andersson, 38, verkstadsrådgivare
 
-[2–4 meningar: vem hen är, vad hen vill och vad som är jobbigt i dag.]
+Erik har jobbat på en auktoriserad verkstad i Göteborg i 10 år och är van vid datorer. Han vill kunna skicka ärenden om garanti och goodwill till Polestar snabbt. I dag stör han sig på att svaren via mejl blir olika och att han inte vet hur långt ärendet har kommit. Han behöver ett system där det är lätt att skicka ärenden och följa dem.
 
-### [namn], handläggare på Polestar
+### Sara Lindberg, 34, handläggare på Polestar
 
-[2–4 meningar.]
+Sara har jobbat på Polestar i 6 år och är van vid datorer. Hon vill granska ärenden om garanti och goodwill och fatta snabba och rättvisa beslut. I dag stör hon sig på att information saknas och att ärendena är utspridda i olika mejl. Hon behöver ett system som samlar alla ärenden och all information på ett ställe.
 
-### [namn], teamledare på Polestar
+### Johan Karlsson, 45, teamledare på Polestar
 
-[2–4 meningar.]
+Johan har varit teamledare för kundärenden på Polestar i 8 år. Han vill följa sitt teams arbete och se hur lång tid det tar att hantera ärendena. I dag är det svårt för honom att följa besluten och förstå varför vissa ärenden tar lång tid. Han behöver ett system som tydligt visar ärendenas status och hur lång tid besluten tar.
 
 ## Problemet i en mening
 
