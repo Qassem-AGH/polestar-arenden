@@ -30,25 +30,28 @@
 - 5a. Ett obligatoriskt fält saknas. Systemet visar vilket fält som saknas och sparar inte ärendet.
 - 5b. Chassinumret har fel format. Systemet visar ett felmeddelande och sparar inte ärendet.
 
-## UC-2: [namn]
+## UC-2: Följa ärende
 
-**Aktör:**
+**Aktör:** Verkstadsrådgivare
 
-**Förvillkor:**
+**Förvillkor:** Verkstadsrådgivaren är inloggad.
 
 **Huvudflöde:**
 
-1.
-2.
-3.
+1. Verkstadsrådgivaren öppnar sidan "Verkstadens ärenden".
+2. Systemet visar en lista med alla ärenden från verkstadsrådgivarens verkstad, med status för varje ärende.
+3. Verkstadsrådgivaren klickar på ett ärende.
+4. Systemet visar ärendets status, beslut och motivering samt historiken (vem gjorde vad och när).
 
 **Alternativa flöden:**
 
--
+- 2a. Verkstaden har inga ärenden än. Systemet visar texten "Inga ärenden ännu".
+- 4a. Handläggaren har inte fattat något beslut än. Systemet visar status "Väntar på beslut" i stället för beslut och motivering.
 
 **Felflöden:**
 
--
+- 1a. Användaren är inte inloggad. Systemet nekar med 401.
+- 3a. Verkstadsrådgivaren försöker öppna ett ärende från en annan verkstad, till exempel genom att ändra numret i adressen. Systemet svarar med 404 och visar ingen data.
 
 ## UC-3: [namn]
 
