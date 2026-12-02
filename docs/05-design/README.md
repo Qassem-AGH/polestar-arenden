@@ -14,7 +14,7 @@
 
 ## Klickbar prototyp
 
-Länk: (kommer)
+Länk: [Figma](https://www.figma.com/proto/lMBeRqGJikR1y7m3jrJvBj/Polestar-%C3%A4renden-%E2%80%93-prototyp?node-id=2-2&starting-point-node-id=2%3A2&scaling=min-zoom)
 
 Huvudflöde per roll:
 
