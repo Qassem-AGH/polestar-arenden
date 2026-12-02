@@ -2,7 +2,24 @@
 
 ## Use case-diagram
 
-(kommer)
+```mermaid
+flowchart LR
+    VR["👤 Verkstadsrådgivare"]
+    HL["👤 Handläggare"]
+    TL["👤 Teamledare"]
+
+    subgraph System["Ärendesystem för garanti och goodwill"]
+        UC1(["UC-1: Skapa ärende"])
+        UC2(["UC-2: Följa ärende"])
+        UC3(["UC-3: Fatta beslut med motivering"])
+        UC4(["UC-4: Se handläggningstider"])
+    end
+
+    VR --- UC1
+    VR --- UC2
+    HL --- UC3
+    TL --- UC4
+```
 
 ## UC-1: Skapa ärende
 
