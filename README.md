@@ -16,4 +16,4 @@ Inlämningsuppgift 1, Kunskapskontroll 1. Fiktivt case inspirerat av Polestar oc
 ## Länkar
 
 - GitHub Project: [Polestar ärenden](https://github.com/users/Qassem-AGH/projects/9)
-- Klickbar prototyp: (kommer)
+- Klickbar prototyp: [Figma](https://www.figma.com/design/lMBeRqGJikR1y7m3jrJvBj/Polestar-%C3%A4renden-%E2%80%93-prototyp?node-id=0-1&t=KzYGNDdc1kWcqJpZ-1)
