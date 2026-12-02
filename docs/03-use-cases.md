@@ -46,32 +46,38 @@
 **Alternativa flöden:**
 
 - 2a. Verkstaden har inga ärenden än. Systemet visar texten "Inga ärenden ännu".
-- 4a. Handläggaren har inte fattat något beslut än. Systemet visar status "Väntar på beslut" i stället för beslut och motivering.
+- 4a. Handläggaren har inte fattat något beslut än. Systemet visar texten "Inget beslut än" i stället för beslut och motivering.
 
 **Felflöden:**
 
 - 1a. Användaren är inte inloggad. Systemet nekar med 401.
 - 3a. Verkstadsrådgivaren försöker öppna ett ärende från en annan verkstad, till exempel genom att ändra numret i adressen. Systemet svarar med 404 och visar ingen data.
 
-## UC-3: [namn]
+## UC-3: Fatta beslut med motivering
 
-**Aktör:**
+**Aktör:** Handläggare
 
-**Förvillkor:**
+**Förvillkor:** Handläggaren är inloggad. Det finns ett ärende med status "Ny".
 
 **Huvudflöde:**
 
-1.
-2.
-3.
+1. Handläggaren öppnar listan med nya ärenden.
+2. Handläggaren klickar på ett ärende.
+3. Systemet visar all information om ärendet.
+4. Handläggaren väljer ett beslut: godkänt eller avslaget.
+5. Handläggaren skriver en motivering och klickar på "Spara beslut".
+6. Systemet sparar beslutet, ändrar status till "Beslutad" och sparar i historiken vem som beslutade och när.
 
 **Alternativa flöden:**
 
--
+- 4a. Det saknas information i ärendet. Handläggaren klickar på "Begär komplettering" och skriver vad som saknas. Systemet ändrar status till "Väntar på verkstaden". När verkstaden har lagt till informationen fortsätter flödet från steg 3.
 
 **Felflöden:**
 
--
+- 1a. Användaren är inte inloggad. Systemet nekar med 401.
+- 1b. Användaren är inloggad som verkstadsrådgivare. Systemet nekar med 403, eftersom bara handläggare får fatta beslut.
+- 5a. Motiveringen saknas. Systemet visar ett felmeddelande och sparar inte beslutet.
+- 5b. Ärendet har redan ett beslut. Systemet nekar och visar att ärendet redan är beslutat.
 
 ## UC-4: [namn]
 
