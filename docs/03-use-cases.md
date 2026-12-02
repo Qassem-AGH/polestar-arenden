@@ -14,7 +14,7 @@
 
 1. Verkstadsrådgivaren klickar på "Nytt ärende".
 2. Systemet visar ett formulär.
-3. Verkstadsrådgivaren fyller i chassinummer, bilmodell, mätarställning, beskrivning av felet, uppskattad kostnad och om ärendet gäller garanti eller goodwill.
+3. Verkstadsrådgivaren fyller i chassinummer, bilmodell, mätarställning, feltyp (till exempel batteri, laddning eller elektronik), beskrivning av felet, uppskattad kostnad och om ärendet gäller garanti eller goodwill.
 4. Verkstadsrådgivaren klickar på "Skicka".
 5. Systemet kontrollerar att alla obligatoriska fält är ifyllda.
 6. Systemet sparar ärendet med status "Ny" och visar ärendenumret.
@@ -79,22 +79,24 @@
 - 5a. Motiveringen saknas. Systemet visar ett felmeddelande och sparar inte beslutet.
 - 5b. Ärendet har redan ett beslut. Systemet nekar och visar att ärendet redan är beslutat.
 
-## UC-4: [namn]
+## UC-4: Se handläggningstider
 
-**Aktör:**
+**Aktör:** Teamledare
 
-**Förvillkor:**
+**Förvillkor:** Teamledaren är inloggad.
 
 **Huvudflöde:**
 
-1.
-2.
-3.
+1. Teamledaren öppnar sidan "Översikt".
+2. Systemet visar den genomsnittliga handläggningstiden (från att ärendet skapades till beslutet), antal ärenden per status och de vanligaste feltyperna.
+3. Teamledaren väljer en period, till exempel de senaste 30 dagarna.
+4. Systemet visar siffrorna för den valda perioden.
 
 **Alternativa flöden:**
 
--
+- 2a. Inga ärenden har fått beslut än. Systemet visar texten "Inga beslut ännu" i stället för handläggningstiden.
 
 **Felflöden:**
 
--
+- 1a. Användaren är inte inloggad. Systemet nekar med 401.
+- 1b. Användaren är inloggad som verkstadsrådgivare eller handläggare. Systemet nekar med 403, eftersom bara teamledare får se översikten.
