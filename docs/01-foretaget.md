@@ -51,17 +51,21 @@ Projektet handlar om ärenden om garanti och goodwill, om beslut och om uppfölj
 
 **Med:**
 
-- Verkstaden skapar ärenden om garanti och goodwill och skickar dem till Polestar.
-- Handläggaren granskar ärendet och beslutar att godkänna eller avslå, med en motivering.
-- Verkstaden och Polestar kan följa ärendets status.
-- Systemet sparar historiken för ärenden och beslut.
-- Inloggning med olika behörigheter för varje roll, så att varje användare bara ser den data som hen får se.
-- Teamledaren kan se hur lång tid besluten tar och en enkel översikt över vilka fel som är vanligast.
+- Verkstaden skapar ärenden om garanti och goodwill, kan spara dem som utkast och skickar dem till Polestar.
+- Handläggaren tar ärenden från en gemensam kö och beslutar att godkänna, delvis godkänna eller avslå, alltid med en motivering.
+- Handläggaren kan begära mer information från verkstaden och öppna ett beslutat ärende igen.
+- Beslut över 20 000 kr måste godkännas av teamledaren.
+- En kommentarstråd i varje ärende, och interna anteckningar som bara Polestar ser.
+- Systemet sparar historiken: vem gjorde vad och när.
+- Teamledaren ser beslutstider, antal ärenden per verkstad och de vanligaste felen per bilmodell.
+- Inloggning med roller. Varje verkstad ser bara sina egna ärenden.
 
 **Inte med:**
 
 - Riktiga betalningar eller överföringar av pengar (belopp är bara siffror)
 - Riktiga bilar, chassinummer eller kunder (allt är påhittat)
 - Inloggning för bilägaren
+- Admingränssnitt för konton (konton skapas som testdata i första versionen)
+- E-post och chatt i realtid
 - Bokning av servicetider eller fördelning av arbete till mekaniker på verkstaden
 - Reparationer eller automatisk felsökning av bilar
