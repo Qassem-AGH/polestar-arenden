@@ -96,7 +96,7 @@ flowchart LR
         C --> D[EF Core DbContext]
     end
     A -->|HTTP + JWT| B
-    D --> E[(SQLite-databas)]
+        D --> E[(SQL Server)]
 ```
 
 | Lager | Ansvar |
@@ -105,6 +105,8 @@ flowchart LR
 | **Controllers** | Tar emot anrop, kontrollerar roll med `[Authorize]` och returnerar DTO:er. |
 | **Services** | Affärsreglerna: statusbyten, regeln om 20 000 kr, att verkstaden bara ser sin egen data. |
 | **EF Core** | Databasen med migreringar och seedade konton och testdata. |
+
+**Databas:** SQL Server. Lokalt körs den med LocalDB eller i Docker, och i drift med Azure SQL Database.
 
 ## API-endpoints
 
