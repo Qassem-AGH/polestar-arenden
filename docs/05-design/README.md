@@ -2,7 +2,9 @@
 
 ## Skisser
 
-(kommer)
+Skisser på papper av alla sju vyer, ritade 7 december efter kundens svar.
+
+![Skisser på papper](skisser.jpg)
 
 ## Wireframes
 
