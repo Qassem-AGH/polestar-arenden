@@ -80,3 +80,4 @@ Mina frågor till kunden, kundens svar och vad varje svar ändrade i min lösnin
 | Notiser? | En notislista i appen räcker. | Notiser är Could. |
 | Kan ärenden flyttas? | Ja, teamledaren kan flytta ett ärende till en annan handläggare. | Could för teamledaren. |
 | Sök och filter? | Sök på chassinummer, filtrera på status, typ, verkstad och datum. | Sök och filter är Should. |
+| Förtydligande: vem ser beslutstid per handläggare? | Bara teamledaren. Handläggare ser inte varandras siffror, och verkstäder ser ingen statistik alls. | Står i behörighetsmatrisen i den tekniska planen: bara teamledaren ser statistik och beslutstid per handläggare. |
