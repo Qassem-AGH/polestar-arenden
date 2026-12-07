@@ -8,7 +8,7 @@ Prioritet enligt MoSCoW: Must, Should, Could och Won't. Must-stories löser kund
 
 Som verkstadsrådgivare vill jag skapa ett ärende och skicka in det till Polestar så att jag snabbt får ett beslut om garanti eller goodwill.
 
-**Prioritet:** Must · **Use case:** UC-1 · **Vy:** Nytt ärende · **Issue:** #
+**Prioritet:** Must · **Use case:** UC-1 · **Vy:** Nytt ärende · **Issue:** [#12](https://github.com/Qassem-AGH/polestar-arenden/issues/12)
 
 **Acceptanskriterier:**
 
@@ -20,7 +20,7 @@ Som verkstadsrådgivare vill jag skapa ett ärende och skicka in det till Polest
 
 Som verkstadsrådgivare vill jag se alla ärenden från min verkstad med status, beslut och motivering så att jag vet hur långt varje ärende har kommit och kan svara kunden.
 
-**Prioritet:** Must · **Use case:** UC-2 · **Vy:** Verkstadens ärenden, Ärende · **Issue:** #
+**Prioritet:** Must · **Use case:** UC-2 · **Vy:** Verkstadens ärenden, Ärende · **Issue:** [#13](https://github.com/Qassem-AGH/polestar-arenden/issues/13)
 
 **Acceptanskriterier:**
 
@@ -32,7 +32,7 @@ Som verkstadsrådgivare vill jag se alla ärenden från min verkstad med status,
 
 Som verkstadsrådgivare vill jag spara ett ärende som utkast så att jag kan samla information under dagen och skicka in det senare.
 
-**Prioritet:** Should · **Use case:** UC-1 · **Vy:** Nytt ärende · **Issue:** #
+**Prioritet:** Should · **Use case:** UC-1 · **Vy:** Nytt ärende · **Issue:** [#14](https://github.com/Qassem-AGH/polestar-arenden/issues/14)
 
 **Acceptanskriterier:**
 
@@ -44,7 +44,7 @@ Som verkstadsrådgivare vill jag spara ett ärende som utkast så att jag kan sa
 
 Som verkstadsrådgivare vill jag komplettera ett ärende när handläggaren ber om mer information så att ärendet kan beslutas.
 
-**Prioritet:** Should · **Use case:** UC-2 · **Vy:** Ärende · **Issue:** #
+**Prioritet:** Should · **Use case:** UC-2 · **Vy:** Ärende · **Issue:** [#15](https://github.com/Qassem-AGH/polestar-arenden/issues/15)
 
 **Acceptanskriterier:**
 
@@ -58,7 +58,7 @@ Som verkstadsrådgivare vill jag komplettera ett ärende när handläggaren ber 
 
 Som handläggare vill jag se alla inskickade ärenden i en gemensam kö så att jag vet vilket ärende jag ska ta härnäst.
 
-**Prioritet:** Must · **Use case:** UC-3 · **Vy:** Kö · **Issue:** #
+**Prioritet:** Must · **Use case:** UC-3 · **Vy:** Kö · **Issue:** [#16](https://github.com/Qassem-AGH/polestar-arenden/issues/16)
 
 **Acceptanskriterier:**
 
@@ -70,7 +70,7 @@ Som handläggare vill jag se alla inskickade ärenden i en gemensam kö så att 
 
 Som handläggare vill jag godkänna, delvis godkänna eller avslå ett ärende med en motivering så att verkstaden får ett tydligt svar.
 
-**Prioritet:** Must · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** #
+**Prioritet:** Must · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** [#17](https://github.com/Qassem-AGH/polestar-arenden/issues/17)
 
 **Acceptanskriterier:**
 
@@ -82,7 +82,7 @@ Som handläggare vill jag godkänna, delvis godkänna eller avslå ett ärende m
 
 Som handläggare vill jag begära mer information från verkstaden så att jag kan fatta ett rättvist beslut.
 
-**Prioritet:** Should · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** #
+**Prioritet:** Should · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** [#18](https://github.com/Qassem-AGH/polestar-arenden/issues/18)
 
 **Acceptanskriterier:**
 
@@ -93,7 +93,7 @@ Som handläggare vill jag begära mer information från verkstaden så att jag k
 
 Som handläggare vill jag se tidigare beslut för samma bilmodell så att liknande ärenden får liknande beslut.
 
-**Prioritet:** Should · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** #
+**Prioritet:** Should · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** [#19](https://github.com/Qassem-AGH/polestar-arenden/issues/19)
 
 **Acceptanskriterier:**
 
@@ -104,7 +104,7 @@ Som handläggare vill jag se tidigare beslut för samma bilmodell så att liknan
 
 Som handläggare vill jag skriva kommentarer till verkstaden och interna anteckningar så att vi slipper mejl och telefon.
 
-**Prioritet:** Should · **Use case:** UC-5 · **Vy:** Ärende · **Issue:** #
+**Prioritet:** Should · **Use case:** UC-5 · **Vy:** Ärende · **Issue:** [#20](https://github.com/Qassem-AGH/polestar-arenden/issues/20)
 
 **Acceptanskriterier:**
 
@@ -116,7 +116,7 @@ Som handläggare vill jag skriva kommentarer till verkstaden och interna anteckn
 
 Som handläggare vill jag öppna ett beslutat ärende igen när ny information kommer så att beslutet kan ändras på ett spårbart sätt.
 
-**Prioritet:** Could · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** #
+**Prioritet:** Could · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** [#21](https://github.com/Qassem-AGH/polestar-arenden/issues/21)
 
 **Acceptanskriterier:**
 
@@ -129,7 +129,7 @@ Som handläggare vill jag öppna ett beslutat ärende igen när ny information k
 
 Som teamledare vill jag se hur lång tid besluten tar så att jag kan följa om vi når målet på två arbetsdagar.
 
-**Prioritet:** Must · **Use case:** UC-4 · **Vy:** Översikt · **Issue:** #
+**Prioritet:** Must · **Use case:** UC-4 · **Vy:** Översikt · **Issue:** [#22](https://github.com/Qassem-AGH/polestar-arenden/issues/22)
 
 **Acceptanskriterier:**
 
@@ -141,7 +141,7 @@ Som teamledare vill jag se hur lång tid besluten tar så att jag kan följa om 
 
 Som teamledare vill jag godkänna eller avslå beslut över 20 000 kr så att stora belopp alltid granskas av två personer.
 
-**Prioritet:** Should · **Use case:** UC-6 · **Vy:** Väntar på teamledare · **Issue:** #
+**Prioritet:** Should · **Use case:** UC-6 · **Vy:** Väntar på teamledare · **Issue:** [#23](https://github.com/Qassem-AGH/polestar-arenden/issues/23)
 
 **Acceptanskriterier:**
 
@@ -153,7 +153,7 @@ Som teamledare vill jag godkänna eller avslå beslut över 20 000 kr så att st
 
 Som teamledare vill jag se de vanligaste felen per bilmodell och antal ärenden per verkstad så att vi kan upptäcka mönster.
 
-**Prioritet:** Should · **Use case:** UC-4 · **Vy:** Översikt · **Issue:** #
+**Prioritet:** Should · **Use case:** UC-4 · **Vy:** Översikt · **Issue:** [#24](https://github.com/Qassem-AGH/polestar-arenden/issues/24)
 
 **Acceptanskriterier:**
 
@@ -167,7 +167,7 @@ Som teamledare vill jag se de vanligaste felen per bilmodell och antal ärenden 
 
 Som användare vill jag logga in med e-post och lösenord så att jag bara ser det som min roll får se.
 
-**Prioritet:** Must · **Use case:** förvillkor i UC-1 till UC-6 · **Vy:** Logga in · **Issue:** #
+**Prioritet:** Must · **Use case:** förvillkor i UC-1 till UC-6 · **Vy:** Logga in · **Issue:** [#25](https://github.com/Qassem-AGH/polestar-arenden/issues/25)
 
 **Acceptanskriterier:**
 
@@ -181,7 +181,7 @@ Som användare vill jag logga in med e-post och lösenord så att jag bara ser d
 
 Som inloggad verkstadsrådgivare på verkstad A försöker jag öppna ett ärende från verkstad B genom att ändra id:t i adressen.
 
-**Use case:** UC-2 · **Issue:** #
+**Use case:** UC-2 · **Issue:** [#26](https://github.com/Qassem-AGH/polestar-arenden/issues/26)
 
 **Det här ska nekas:**
 
@@ -192,7 +192,7 @@ Som inloggad verkstadsrådgivare på verkstad A försöker jag öppna ett ärend
 
 Som verkstadsrådgivare försöker jag godkänna mitt eget ärende genom att anropa API:t direkt.
 
-**Use case:** UC-3 · **Issue:** #
+**Use case:** UC-3 · **Issue:** [#27](https://github.com/Qassem-AGH/polestar-arenden/issues/27)
 
 **Det här ska nekas:**
 
@@ -202,7 +202,7 @@ Som verkstadsrådgivare försöker jag godkänna mitt eget ärende genom att anr
 
 Som verkstadsrådgivare försöker jag ta bort eller ändra ett ärende efter att det har skickats in.
 
-**Use case:** UC-2 · **Issue:** #
+**Use case:** UC-2 · **Issue:** [#28](https://github.com/Qassem-AGH/polestar-arenden/issues/28)
 
 **Det här ska nekas:**
 
@@ -213,7 +213,7 @@ Som verkstadsrådgivare försöker jag ta bort eller ändra ett ärende efter at
 
 Som handläggare försöker jag ändra ett beslut i efterhand utan att det syns i historiken.
 
-**Use case:** UC-3 · **Issue:** #
+**Use case:** UC-3 · **Issue:** [#29](https://github.com/Qassem-AGH/polestar-arenden/issues/29)
 
 **Det här ska nekas:**
 
