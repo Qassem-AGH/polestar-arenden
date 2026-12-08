@@ -21,6 +21,15 @@ public class CasesEndpointsTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Submit = submit,
     };
 
+    private static async Task<CaseDto> CreateCaseAsync(HttpClient client, bool submit = true)
+    {
+        var response = await client.PostAsJsonAsync("/api/cases", ValidRequest(submit));
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<CaseDto>())!;
+    }
+
+    // ---------- POST /api/cases (US-1.1) ----------
+
     [Fact]
     public async Task Create_AsWorkshopAdvisor_Returns201AndSubmittedCase()
     {
@@ -93,5 +102,59 @@ public class CasesEndpointsTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var response = await client.PostAsJsonAsync("/api/cases", ValidRequest());
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    // ---------- GET /api/cases (US-1.2, MB-1) ----------
+
+    [Fact]
+    public async Task GetAll_AsWorkshopAdvisor_ReturnsOnlyOwnWorkshopsCases()
+    {
+        var erik = await factory.CreateClientForAsync(TestUsers.Erik);
+        var maria = await factory.CreateClientForAsync(TestUsers.Maria);
+        await CreateCaseAsync(erik);
+        await CreateCaseAsync(maria);
+
+        var cases = await erik.GetFromJsonAsync<List<CaseDto>>("/api/cases");
+
+        Assert.NotEmpty(cases!);
+        Assert.All(cases!, c => Assert.Equal("Verkstad Göteborg", c.WorkshopName));
+    }
+
+    [Fact]
+    public async Task GetById_OwnCase_Returns200WithHistory()
+    {
+        var erik = await factory.CreateClientForAsync(TestUsers.Erik);
+        var created = await CreateCaseAsync(erik);
+
+        var response = await erik.GetAsync($"/api/cases/{created.Id}");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var details = await response.Content.ReadFromJsonAsync<CaseDetailsDto>();
+        Assert.Equal(created.Id, details!.Case.Id);
+        Assert.NotEmpty(details.History);
+    }
+
+    [Fact]
+    public async Task GetById_OtherWorkshopsCase_Returns404()
+    {
+        var erik = await factory.CreateClientForAsync(TestUsers.Erik);
+        var maria = await factory.CreateClientForAsync(TestUsers.Maria);
+        var eriksCase = await CreateCaseAsync(erik);
+
+        var response = await maria.GetAsync($"/api/cases/{eriksCase.Id}");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetById_DraftAsHandler_Returns404()
+    {
+        var erik = await factory.CreateClientForAsync(TestUsers.Erik);
+        var sara = await factory.CreateClientForAsync(TestUsers.Sara);
+        var draft = await CreateCaseAsync(erik, submit: false);
+
+        var response = await sara.GetAsync($"/api/cases/{draft.Id}");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 }

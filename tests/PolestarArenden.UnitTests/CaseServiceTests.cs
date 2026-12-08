@@ -11,6 +11,8 @@ public class CaseServiceTests
     private readonly AppDbContext _db;
     private readonly CaseService _service;
     private readonly User _erik;
+    private readonly User _maria;
+    private readonly User _sara;
 
     // xUnit skapar en ny instans för varje test, så varje test får en egen databas.
     public CaseServiceTests()
@@ -24,6 +26,8 @@ public class CaseServiceTests
 
         _service = new CaseService(_db);
         _erik = _db.Users.Single(u => u.Email == "erik@goteborg.verkstad.test");
+        _maria = _db.Users.Single(u => u.Email == "maria@molndal.verkstad.test");
+        _sara = _db.Users.Single(u => u.Email == "sara@arenden.test");
     }
 
     private static CreateCaseRequest ValidRequest(bool submit = true) => new()
@@ -39,13 +43,17 @@ public class CaseServiceTests
         Submit = submit,
     };
 
-    private Task<CaseDto> CreateAsErikAsync(CreateCaseRequest request) =>
-        _service.CreateAsync(request, _erik.Id, _erik.WorkshopId!.Value);
+    private static CurrentUser As(User user) => new(user.Id, user.Role, user.WorkshopId);
+
+    private Task<CaseDto> CreateAsAsync(User advisor, bool submit = true) =>
+        _service.CreateAsync(ValidRequest(submit), advisor.Id, advisor.WorkshopId!.Value);
+
+    // ---------- Skapa ärende (US-1.1) ----------
 
     [Fact]
     public async Task CreateAsync_WhenSubmitted_HasStatusSubmittedAndSubmittedAt()
     {
-        var result = await CreateAsErikAsync(ValidRequest(submit: true));
+        var result = await CreateAsAsync(_erik, submit: true);
 
         Assert.Equal(CaseStatus.Submitted, result.Status);
         Assert.NotNull(result.SubmittedAt);
@@ -54,7 +62,7 @@ public class CaseServiceTests
     [Fact]
     public async Task CreateAsync_AsDraft_HasStatusDraftAndNoSubmittedAt()
     {
-        var result = await CreateAsErikAsync(ValidRequest(submit: false));
+        var result = await CreateAsAsync(_erik, submit: false);
 
         Assert.Equal(CaseStatus.Draft, result.Status);
         Assert.Null(result.SubmittedAt);
@@ -63,7 +71,7 @@ public class CaseServiceTests
     [Fact]
     public async Task CreateAsync_SavesVinInCapitalLetters()
     {
-        var result = await CreateAsErikAsync(ValidRequest());
+        var result = await CreateAsAsync(_erik);
 
         Assert.Equal("ABCDE12345FGH6789", result.Vin);
     }
@@ -71,7 +79,7 @@ public class CaseServiceTests
     [Fact]
     public async Task CreateAsync_SavesUsersWorkshopAndFirstHistoryEvent()
     {
-        var result = await CreateAsErikAsync(ValidRequest());
+        var result = await CreateAsAsync(_erik);
 
         var saved = await _db.Cases.Include(c => c.Events).SingleAsync(c => c.Id == result.Id);
         Assert.Equal(_erik.WorkshopId!.Value, saved.WorkshopId);
@@ -80,5 +88,54 @@ public class CaseServiceTests
         Assert.Null(firstEvent.FromStatus);
         Assert.Equal(CaseStatus.Submitted, firstEvent.ToStatus);
         Assert.Equal(_erik.Id, firstEvent.UserId);
+    }
+
+    // ---------- Se ärenden (US-1.2, MB-1) ----------
+
+    [Fact]
+    public async Task GetListAsync_AsWorkshopAdvisor_ReturnsOnlyOwnWorkshopsCases()
+    {
+        var eriksCase = await CreateAsAsync(_erik);
+        await CreateAsAsync(_maria);
+
+        var result = await _service.GetListAsync(As(_erik));
+
+        var only = Assert.Single(result);
+        Assert.Equal(eriksCase.Id, only.Id);
+    }
+
+    [Fact]
+    public async Task GetListAsync_AsHandler_ReturnsSubmittedCasesButNotDrafts()
+    {
+        var submitted = await CreateAsAsync(_erik, submit: true);
+        await CreateAsAsync(_erik, submit: false);
+
+        var result = await _service.GetListAsync(As(_sara));
+
+        var only = Assert.Single(result);
+        Assert.Equal(submitted.Id, only.Id);
+    }
+
+    [Fact]
+    public async Task GetByIdAsync_OtherWorkshopsCase_ReturnsNull()
+    {
+        var eriksCase = await CreateAsAsync(_erik);
+
+        var result = await _service.GetByIdAsync(eriksCase.Id, As(_maria));
+
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task GetByIdAsync_OwnCase_ReturnsCaseWithHistory()
+    {
+        var eriksCase = await CreateAsAsync(_erik);
+
+        var result = await _service.GetByIdAsync(eriksCase.Id, As(_erik));
+
+        Assert.NotNull(result);
+        Assert.Equal(eriksCase.Id, result.Case.Id);
+        var firstEvent = Assert.Single(result.History);
+        Assert.Equal("Erik Andersson", firstEvent.UserName);
     }
 }
