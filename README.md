@@ -13,6 +13,42 @@ Inlämningsuppgift 1, Kunskapskontroll 1. Fiktivt case inspirerat av Polestar oc
 - [AI-logg](docs/ai-logg.md)
 - [Skärmdumpar av GitHub Project](docs/board/README.md)
 
+## Del B: Bygg och leverera
+
+### Teknik
+
+- **Backend:** .NET 10 Web API med Controllers, Services och EF Core
+- **Databas:** SQL Server (LocalDB lokalt)
+- **Inloggning:** JWT med tre roller
+- **Tester:** xUnit, unit tester och integrationstester med WebApplicationFactory
+
+### Kör lokalt
+
+Krav: .NET 10 SDK och SQL Server LocalDB.
+
+```
+dotnet run --project src/PolestarArenden.Api
+```
+
+API:et startar på http://localhost:5062. Databasen skapas och fylls med testdata första gången.
+
+### Testkonton
+
+Alla konton är påhittade och har lösenordet `Test123!`.
+
+| Roll | Namn | E-post | Verkstad |
+|---|---|---|---|
+| Verkstadsrådgivare | Erik Andersson | erik@goteborg.verkstad.test | Verkstad Göteborg |
+| Verkstadsrådgivare | Maria Nilsson | maria@molndal.verkstad.test | Verkstad Mölndal |
+| Handläggare | Sara Lindberg | sara@arenden.test | – |
+| Teamledare | Johan Karlsson | johan@arenden.test | – |
+
+### Tester
+
+```
+dotnet test
+```
+
 ## Länkar
 
 - GitHub Project: [Polestar ärenden](https://github.com/users/Qassem-AGH/projects/9)

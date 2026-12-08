@@ -1,0 +1,35 @@
+@host = http://localhost:5062
+
+### 1. Logga in som verkstadsrådgivare (ska ge 200 och en token)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "erik@goteborg.verkstad.test",
+  "password": "Test123!"
+}
+
+### 2. Vem är jag? (ska ge 200 med Erik)
+GET {{host}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 3. Utan token (ska ge 401)
+GET {{host}}/api/auth/me
+
+### 4. Fel lösenord (ska ge 401)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "erik@goteborg.verkstad.test",
+  "password": "fel"
+}
+
+### 5. Utan e-post (ska ge 400)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "password": "Test123!"
+}

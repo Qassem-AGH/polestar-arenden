@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PolestarArenden.Api/PolestarArenden.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PolestarArenden.IntegrationTests/PolestarArenden.IntegrationTests.csproj" />
+    <Project Path="tests/PolestarArenden.UnitTests/PolestarArenden.UnitTests.csproj" />
+  </Folder>
+</Solution>
