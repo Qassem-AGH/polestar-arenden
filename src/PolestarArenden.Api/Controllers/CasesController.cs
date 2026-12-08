@@ -12,6 +12,27 @@ namespace PolestarArenden.Api.Controllers;
 [Authorize]
 public class CasesController(ICaseService caseService) : ControllerBase
 {
+    // GET /api/cases – verkstaden ser sina egna ärenden, Polestar ser alla inskickade (US-1.2)
+    [HttpGet]
+    public async Task<ActionResult<IReadOnlyList<CaseDto>>> GetAll()
+    {
+        var cases = await caseService.GetListAsync(User.ToCurrentUser());
+        return Ok(cases);
+    }
+
+    // GET /api/cases/1001 – ett ärende med historik
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<CaseDetailsDto>> GetById(int id)
+    {
+        var details = await caseService.GetByIdAsync(id, User.ToCurrentUser());
+
+        // Samma svar om ärendet inte finns och om det tillhör en annan verkstad (MB-1).
+        if (details is null)
+            return Problem(title: "Ärendet finns inte.", statusCode: StatusCodes.Status404NotFound);
+
+        return Ok(details);
+    }
+
     // POST /api/cases – bara verkstadsrådgivare får skapa ärenden (UC-1)
     [HttpPost]
     [Authorize(Roles = Roles.WorkshopAdvisor)]
@@ -22,6 +43,6 @@ public class CasesController(ICaseService caseService) : ControllerBase
             return Forbid();
 
         var created = await caseService.CreateAsync(request, User.GetUserId(), workshopId.Value);
-        return Created($"/api/cases/{created.Id}", created);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 }
