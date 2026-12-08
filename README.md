@@ -1,5 +1,7 @@
 # Polestar – ärenden om garanti och goodwill
 
+![CI](https://github.com/Qassem-AGH/polestar-arenden/actions/workflows/ci.yml/badge.svg)
+
 Inlämningsuppgift 1, Kunskapskontroll 1. Fiktivt case inspirerat av Polestar och byggt på offentlig information. Företaget har inte beställt något, och all data är påhittad.
 
 ## Del A: Förstå kunden
