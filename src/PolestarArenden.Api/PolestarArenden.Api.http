@@ -107,3 +107,26 @@ Content-Type: application/json
   "estimatedCost": 14500,
   "proposedType": "Warranty"
 }
+
+
+### 11. Verkstadens ärenden (Erik)
+GET {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 12. Ett ärende med historik (Erik)
+GET {{host}}/api/cases/1001
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 13. Logga in som Maria (verkstad i Mölndal)
+# @name maria
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "maria@molndal.verkstad.test",
+  "password": "Test123!"
+}
+
+### 14. Maria försöker öppna Eriks ärende (ska ge 404, MB-1)
+GET {{host}}/api/cases/1001
+Authorization: Bearer {{maria.response.body.$.token}}

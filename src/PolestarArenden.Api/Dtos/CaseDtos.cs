@@ -56,3 +56,8 @@ public record CaseDto(
     bool CarAtWorkshop,
     DateTime CreatedAt,
     DateTime? SubmittedAt);
+
+
+public record CaseEventDto(string? FromStatus, string ToStatus, string UserName, string? Note, DateTime CreatedAt);
+
+public record CaseDetailsDto(CaseDto Case, IReadOnlyList<CaseEventDto> History);

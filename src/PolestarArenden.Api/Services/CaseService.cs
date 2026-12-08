@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using PolestarArenden.Api.Data;
 using PolestarArenden.Api.Dtos;
@@ -7,6 +8,22 @@ namespace PolestarArenden.Api.Services;
 
 public class CaseService(AppDbContext db) : ICaseService
 {
+    // Samma omvandling från Case till CaseDto överallt. EF Core gör om den till SQL.
+    private static readonly Expression<Func<Case, CaseDto>> AsDto = c => new CaseDto(
+        c.Id, c.Status, c.Workshop!.Name, c.Vin, c.CarModel, c.Mileage, c.FaultType,
+        c.FaultDescription, c.EstimatedCost, c.ProposedType, c.CarAtWorkshop,
+        c.CreatedAt, c.SubmittedAt);
+
+    // Behörighet för data: verkstaden ser bara sina egna ärenden (även utkast),
+    // Polestar ser alla ärenden utom utkast.
+    private IQueryable<Case> VisibleCases(CurrentUser user)
+    {
+        if (user.Role == Roles.WorkshopAdvisor)
+            return db.Cases.Where(c => c.WorkshopId == user.WorkshopId);
+
+        return db.Cases.Where(c => c.Status != CaseStatus.Draft);
+    }
+
     public async Task<CaseDto> CreateAsync(CreateCaseRequest request, int userId, int workshopId)
     {
         var now = DateTime.UtcNow;
@@ -41,16 +58,33 @@ public class CaseService(AppDbContext db) : ICaseService
         db.Cases.Add(newCase);
         await db.SaveChangesAsync();
 
-        var workshopName = await db.Workshops
-            .Where(w => w.Id == workshopId)
-            .Select(w => w.Name)
-            .SingleAsync();
-
-        return ToDto(newCase, workshopName);
+        return await db.Cases.Where(c => c.Id == newCase.Id).Select(AsDto).SingleAsync();
     }
 
-    private static CaseDto ToDto(Case c, string workshopName) => new(
-        c.Id, c.Status, workshopName, c.Vin, c.CarModel, c.Mileage, c.FaultType,
-        c.FaultDescription, c.EstimatedCost, c.ProposedType, c.CarAtWorkshop,
-        c.CreatedAt, c.SubmittedAt);
+    public async Task<IReadOnlyList<CaseDto>> GetListAsync(CurrentUser user)
+    {
+        return await VisibleCases(user)
+            .OrderByDescending(c => c.CreatedAt)
+            .Select(AsDto)
+            .ToListAsync();
+    }
+
+    public async Task<CaseDetailsDto?> GetByIdAsync(int id, CurrentUser user)
+    {
+        var caseDto = await VisibleCases(user)
+            .Where(c => c.Id == id)
+            .Select(AsDto)
+            .SingleOrDefaultAsync();
+
+        if (caseDto is null)
+            return null;
+
+        var history = await db.CaseEvents
+            .Where(e => e.CaseId == id)
+            .OrderBy(e => e.CreatedAt).ThenBy(e => e.Id)
+            .Select(e => new CaseEventDto(e.FromStatus, e.ToStatus, e.User!.Name, e.Note, e.CreatedAt))
+            .ToListAsync();
+
+        return new CaseDetailsDto(caseDto, history);
+    }
 }
