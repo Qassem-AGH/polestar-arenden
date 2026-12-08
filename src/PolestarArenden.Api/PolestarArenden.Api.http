@@ -1,0 +1,6 @@
+@PolestarArenden.Api_HostAddress = http://localhost:5062
+
+GET {{PolestarArenden.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
