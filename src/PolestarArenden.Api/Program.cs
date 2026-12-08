@@ -16,6 +16,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Services-lagret
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICaseService, CaseService>();
 
 // Inloggning med JWT
 var jwtKey = builder.Configuration["Jwt:Key"]
