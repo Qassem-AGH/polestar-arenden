@@ -9,6 +9,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<User> Users => Set<User>();
     public DbSet<Case> Cases => Set<Case>();
     public DbSet<CaseEvent> CaseEvents => Set<CaseEvent>();
+    public DbSet<Decision> Decisions => Set<Decision>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -73,6 +74,30 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.HasOne(e => e.User)
                   .WithMany()
                   .HasForeignKey(e => e.UserId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Decision>(entity =>
+        {
+            entity.Property(d => d.Outcome).HasMaxLength(30).IsRequired();
+            entity.Property(d => d.Type).HasMaxLength(20).IsRequired();
+            entity.Property(d => d.ApprovedAmount).HasPrecision(10, 2);
+            entity.Property(d => d.Motivation).HasMaxLength(2000).IsRequired();
+
+            // Beslut tas aldrig bort, därför Restrict överallt.
+            entity.HasOne(d => d.Case)
+                  .WithMany(c => c.Decisions)
+                  .HasForeignKey(d => d.CaseId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(d => d.Handler)
+                  .WithMany()
+                  .HasForeignKey(d => d.HandlerId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(d => d.TeamLeader)
+                  .WithMany()
+                  .HasForeignKey(d => d.TeamLeaderId)
                   .OnDelete(DeleteBehavior.Restrict);
         });
     }

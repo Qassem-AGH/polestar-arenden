@@ -26,4 +26,5 @@ public class Case
     public DateTime? SubmittedAt { get; set; }
 
     public List<CaseEvent> Events { get; set; } = [];
+    public List<Decision> Decisions { get; set; } = [];
 }
