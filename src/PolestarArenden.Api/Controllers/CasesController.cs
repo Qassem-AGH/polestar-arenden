@@ -10,7 +10,7 @@ namespace PolestarArenden.Api.Controllers;
 [ApiController]
 [Route("api/cases")]
 [Authorize]
-public class CasesController(ICaseService caseService) : ControllerBase
+public class CasesController(ICaseService caseService, IDecisionService decisionService) : ControllerBase
 {
     // GET /api/cases – verkstaden ser sina egna ärenden, Polestar ser alla inskickade (US-1.2)
     [HttpGet]
@@ -20,7 +20,7 @@ public class CasesController(ICaseService caseService) : ControllerBase
         return Ok(cases);
     }
 
-    // GET /api/cases/1001 – ett ärende med historik
+    // GET /api/cases/1001 – ett ärende med historik och beslut
     [HttpGet("{id:int}")]
     public async Task<ActionResult<CaseDetailsDto>> GetById(int id)
     {
@@ -44,5 +44,14 @@ public class CasesController(ICaseService caseService) : ControllerBase
 
         var created = await caseService.CreateAsync(request, User.GetUserId(), workshopId.Value);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    // POST /api/cases/1001/decision – bara handläggare får besluta (US-2.2, MB-2, MB-4)
+    [HttpPost("{id:int}/decision")]
+    [Authorize(Roles = Roles.Handler)]
+    public async Task<ActionResult<DecisionResponse>> Decide(int id, DecisionRequest request)
+    {
+        var result = await decisionService.DecideAsync(id, request, User.GetUserId());
+        return Ok(result);
     }
 }

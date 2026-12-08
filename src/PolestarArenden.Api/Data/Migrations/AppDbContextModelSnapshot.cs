@@ -138,6 +138,59 @@ namespace PolestarArenden.Api.Data.Migrations
                     b.ToTable("CaseEvents");
                 });
 
+            modelBuilder.Entity("PolestarArenden.Api.Models.Decision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("ApprovedAmount")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("CaseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DecidedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("HandlerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Motivation")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime?>("TeamLeaderApprovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("TeamLeaderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseId");
+
+                    b.HasIndex("HandlerId");
+
+                    b.HasIndex("TeamLeaderId");
+
+                    b.ToTable("Decisions");
+                });
+
             modelBuilder.Entity("PolestarArenden.Api.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -239,6 +292,32 @@ namespace PolestarArenden.Api.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("PolestarArenden.Api.Models.Decision", b =>
+                {
+                    b.HasOne("PolestarArenden.Api.Models.Case", "Case")
+                        .WithMany("Decisions")
+                        .HasForeignKey("CaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PolestarArenden.Api.Models.User", "Handler")
+                        .WithMany()
+                        .HasForeignKey("HandlerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PolestarArenden.Api.Models.User", "TeamLeader")
+                        .WithMany()
+                        .HasForeignKey("TeamLeaderId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Case");
+
+                    b.Navigation("Handler");
+
+                    b.Navigation("TeamLeader");
+                });
+
             modelBuilder.Entity("PolestarArenden.Api.Models.User", b =>
                 {
                     b.HasOne("PolestarArenden.Api.Models.Workshop", "Workshop")
@@ -251,6 +330,8 @@ namespace PolestarArenden.Api.Data.Migrations
 
             modelBuilder.Entity("PolestarArenden.Api.Models.Case", b =>
                 {
+                    b.Navigation("Decisions");
+
                     b.Navigation("Events");
                 });
 
