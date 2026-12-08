@@ -33,3 +33,77 @@ Content-Type: application/json
 {
   "password": "Test123!"
 }
+
+### 6. Skicka in ett ärende som Erik (ska ge 201 och status Submitted)
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 45000,
+  "faultType": "Batteri",
+  "faultDescription": "Räckvidden har sjunkit kraftigt. Batteritestet visar fel i en cellmodul.",
+  "estimatedCost": 14500,
+  "proposedType": "Warranty",
+  "carAtWorkshop": true,
+  "submit": true
+}
+
+### 7. Spara ett utkast (ska ge 201 och status Draft)
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 3",
+  "mileage": 38000,
+  "faultType": "Laddning",
+  "faultDescription": "Bilen laddar inte med snabbladdare.",
+  "estimatedCost": 12000,
+  "proposedType": "Goodwill",
+  "carAtWorkshop": false,
+  "submit": false
+}
+
+### 8. Chassinummer med fel format (ska ge 400)
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "123",
+  "carModel": "Polestar 2",
+  "mileage": 45000,
+  "faultType": "Batteri",
+  "faultDescription": "Test",
+  "estimatedCost": 14500,
+  "proposedType": "Warranty"
+}
+
+### 9. Logga in som handläggare
+# @name sara
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "sara@arenden.test",
+  "password": "Test123!"
+}
+
+### 10. Handläggare försöker skapa ärende (ska ge 403)
+POST {{host}}/api/cases
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 45000,
+  "faultType": "Batteri",
+  "faultDescription": "Test",
+  "estimatedCost": 14500,
+  "proposedType": "Warranty"
+}
