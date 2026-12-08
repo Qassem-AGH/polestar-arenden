@@ -130,3 +130,12 @@ Content-Type: application/json
 ### 14. Maria försöker öppna Eriks ärende (ska ge 404, MB-1)
 GET {{host}}/api/cases/1001
 Authorization: Bearer {{maria.response.body.$.token}}
+
+
+### 15. Kön som handläggare (Sara, kör 9 först)
+GET {{host}}/api/queue
+Authorization: Bearer {{sara.response.body.$.token}}
+
+### 16. Kön som verkstadsrådgivare (ska ge 403)
+GET {{host}}/api/queue
+Authorization: Bearer {{login.response.body.$.token}}

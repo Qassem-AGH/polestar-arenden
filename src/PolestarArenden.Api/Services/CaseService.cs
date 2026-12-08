@@ -87,4 +87,15 @@ public class CaseService(AppDbContext db) : ICaseService
 
         return new CaseDetailsDto(caseDto, history);
     }
+
+
+    public async Task<IReadOnlyList<CaseDto>> GetQueueAsync()
+    {
+        return await db.Cases
+            .Where(c => c.Status == CaseStatus.Submitted)
+            .OrderByDescending(c => c.CarAtWorkshop)
+            .ThenBy(c => c.SubmittedAt)
+            .Select(AsDto)
+            .ToListAsync();
+    }
 }
