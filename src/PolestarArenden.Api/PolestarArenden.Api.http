@@ -139,3 +139,60 @@ Authorization: Bearer {{sara.response.body.$.token}}
 ### 16. Kön som verkstadsrådgivare (ska ge 403)
 GET {{host}}/api/queue
 Authorization: Bearer {{login.response.body.$.token}}
+
+
+### 17. Skicka in ett ärende att besluta om (Erik)
+# @name nytt
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 45000,
+  "faultType": "Batteri",
+  "faultDescription": "Räckvidden har sjunkit kraftigt.",
+  "estimatedCost": 14500,
+  "proposedType": "Warranty",
+  "carAtWorkshop": true,
+  "submit": true
+}
+
+### 18. Sara beslutar: delvis godkänt (ska ge 200 och status Decided)
+POST {{host}}/api/cases/{{nytt.response.body.$.id}}/decision
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "outcome": "PartiallyApproved",
+  "type": "Goodwill",
+  "approvedAmount": 8000,
+  "motivation": "Felet täcks inte av garantin, men bilen har bara gått 45 000 km."
+}
+
+### 19. Samma beslut igen (ska ge 409, MB-4)
+POST {{host}}/api/cases/{{nytt.response.body.$.id}}/decision
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "outcome": "Approved",
+  "type": "Warranty",
+  "motivation": "Försöker ändra beslutet i efterhand."
+}
+
+### 20. Erik försöker besluta själv (ska ge 403, MB-2)
+POST {{host}}/api/cases/{{nytt.response.body.$.id}}/decision
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "outcome": "Approved",
+  "type": "Warranty",
+  "motivation": "Jag godkänner mitt eget ärende."
+}
+
+### 21. Erik ser beslut, belopp och motivering (US-1.2)
+GET {{host}}/api/cases/{{nytt.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}

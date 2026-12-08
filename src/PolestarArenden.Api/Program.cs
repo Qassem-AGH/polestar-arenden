@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using PolestarArenden.Api.Data;
+using PolestarArenden.Api.Errors;
 using PolestarArenden.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +18,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICaseService, CaseService>();
+builder.Services.AddScoped<IDecisionService, DecisionService>();
+
+// Felhantering: undantag blir ProblemDetails (404, 409, 400 eller 500)
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ErrorHandler>();
 
 // Inloggning med JWT
 var jwtKey = builder.Configuration["Jwt:Key"]
@@ -53,6 +59,8 @@ using (var scope = app.Services.CreateScope())
     DbSeeder.Seed(db);
 }
 
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -67,7 +75,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
 
 // Gör Program synlig för integrationstesterna (WebApplicationFactory).
 public partial class Program { }

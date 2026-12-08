@@ -85,7 +85,14 @@ public class CaseService(AppDbContext db) : ICaseService
             .Select(e => new CaseEventDto(e.FromStatus, e.ToStatus, e.User!.Name, e.Note, e.CreatedAt))
             .ToListAsync();
 
-        return new CaseDetailsDto(caseDto, history);
+        var decisions = await db.Decisions
+    .Where(d => d.CaseId == id)
+    .OrderBy(d => d.DecidedAt)
+    .Select(d => new DecisionDto(d.Id, d.Outcome, d.Type, d.ApprovedAmount,
+        d.Motivation, d.Handler!.Name, d.DecidedAt))
+    .ToListAsync();
+
+        return new CaseDetailsDto(caseDto, history, decisions);
     }
 
 
