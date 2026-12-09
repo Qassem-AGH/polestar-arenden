@@ -196,3 +196,22 @@ Content-Type: application/json
 ### 21. Erik ser beslut, belopp och motivering (US-1.2)
 GET {{host}}/api/cases/{{nytt.response.body.$.id}}
 Authorization: Bearer {{login.response.body.$.token}}
+
+  
+### 22. Logga in som teamledare
+# @name johan
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "johan@arenden.test",
+  "password": "Test123!"
+}
+
+### 23. Johan ser beslutstiderna (ska ge 200, US-3.1)
+GET {{host}}/api/stats
+Authorization: Bearer {{johan.response.body.$.token}}
+
+### 24. Sara försöker se beslutstiderna (ska ge 403)
+GET {{host}}/api/stats
+Authorization: Bearer {{sara.response.body.$.token}}
