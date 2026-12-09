@@ -85,7 +85,7 @@ export function LoginPage() {
       <div className="card">
         <h2>Testa som</h2>
         <p className="muted">Påhittade testkonton. Knappen fyller i e-post och lösenord.</p>
-        <div className="button-row">
+        <div className="test-accounts">
           {testAccounts.map((account) => (
             <button
               key={account.email}

@@ -368,9 +368,26 @@ td {
 /* Inloggning */
 
 .login {
-  max-width: 26rem;
+  max-width: 32rem;
   margin: 4rem auto;
   padding: 0 1rem;
+}
+
+.login form {
+  margin-top: 1.5rem;
+}
+
+/* De tre testkontona på samma rad. */
+.test-accounts {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.test-accounts .button {
+  flex: 1;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 /* Mindre skärmar */
@@ -386,5 +403,9 @@ td {
 
   .grid-2 {
     grid-template-columns: 1fr;
+  }
+
+  .test-accounts {
+    flex-wrap: wrap;
   }
 }
