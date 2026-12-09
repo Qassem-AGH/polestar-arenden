@@ -302,3 +302,107 @@ Content-Type: application/json
 ### 33. Historiken visar båda besluten och Johans namn (US-3.2)
 GET {{host}}/api/cases/{{stort.response.body.$.id}}
 Authorization: Bearer {{johan.response.body.$.token}}
+
+
+### 34. Erik sparar ett utkast
+# @name utkast
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 52000,
+  "faultType": "Laddning",
+  "faultDescription": "Bilen laddar ibland inte hemma.",
+  "estimatedCost": 8500,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": false
+}
+
+### 35. Erik ändrar utkastet (ska ge 200 och status Draft)
+PUT {{host}}/api/cases/{{utkast.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 52000,
+  "faultType": "Laddning",
+  "faultDescription": "Bilen laddar inte med typ 2-kabel. Felkod P0D2A.",
+  "estimatedCost": 9800,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": false
+}
+
+### 36. Erik skickar in utkastet (ska ge 200 och status Submitted)
+PUT {{host}}/api/cases/{{utkast.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 52000,
+  "faultType": "Laddning",
+  "faultDescription": "Bilen laddar inte med typ 2-kabel. Felkod P0D2A.",
+  "estimatedCost": 9800,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": true
+}
+
+### 37. Erik försöker ändra det inskickade ärendet (ska ge 403, MB-3)
+PUT {{host}}/api/cases/{{utkast.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 52000,
+  "faultType": "Laddning",
+  "faultDescription": "Ändrar i efterhand.",
+  "estimatedCost": 19000,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": true
+}
+
+### 38. Erik försöker ta bort det inskickade ärendet (ska ge 403, MB-3)
+DELETE {{host}}/api/cases/{{utkast.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 39. Ärendet finns kvar och är oförändrat (ska ge 200 och 9800 kr)
+GET {{host}}/api/cases/{{utkast.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 40. Erik sparar ett till utkast
+# @name utkast2
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 4",
+  "mileage": 12000,
+  "faultType": "Övrigt",
+  "faultDescription": "Sparat av misstag.",
+  "estimatedCost": 500,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": false
+}
+
+### 41. Erik tar bort utkastet (ska ge 204)
+DELETE {{host}}/api/cases/{{utkast2.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 42. Maria försöker ta bort Eriks ärende (ska ge 404, MB-1)
+DELETE {{host}}/api/cases/{{utkast.response.body.$.id}}
+Authorization: Bearer {{maria.response.body.$.token}}

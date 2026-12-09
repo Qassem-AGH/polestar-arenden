@@ -5,6 +5,9 @@ namespace PolestarArenden.Api.Errors;
 // 404 – finns inte, eller användaren får inte veta att det finns.
 public class NotFoundException(string message) : Exception(message);
 
+// 403 – användaren får se ärendet men inte göra det här, till exempel ändra ett inskickat ärende.
+public class ForbiddenException(string message) : Exception(message);
+
 // 409 – åtgärden krockar med ärendets nuvarande status.
 public class ConflictException(string message) : Exception(message);
 
