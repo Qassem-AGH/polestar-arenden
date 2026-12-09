@@ -1,0 +1,411 @@
+/* Färger från wireframes i docs/05-design. */
+:root {
+  --header: #26215c;
+  --primary: #534ab7;
+  --primary-dark: #3c3489;
+  --title: #1f1d2b;
+  --body: #3a3850;
+  --muted: #6e6a85;
+  --border: #e4e1f2;
+  --input: #cfcbe6;
+  --lavender: #eeedfe;
+  --line: #eceaf5;
+  --background: #f6f5fc;
+  --error: #a32d2d;
+  --error-background: #fcebeb;
+  --success: #27500a;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  line-height: 1.5;
+  color: var(--body);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--title);
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+/* Sidhuvud */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 2.5rem;
+  background: var(--header);
+}
+
+.brand {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: #dad7f3;
+  font-size: 0.9rem;
+}
+
+/* Sidor och kort */
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 4rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.card {
+  margin-bottom: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Knappar */
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--primary-dark);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button-secondary {
+  background: #ffffff;
+  color: var(--primary);
+}
+
+.button-secondary:hover {
+  background: var(--lavender);
+}
+
+.button-full {
+  width: 100%;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Formulär */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field label,
+.field legend {
+  color: var(--body);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--title);
+  font: inherit;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.radio-row label,
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 400;
+}
+
+.checkbox {
+  margin-bottom: 1rem;
+}
+
+/* Meddelanden */
+
+.alert {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--error-background);
+  color: var(--error);
+}
+
+.info {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--lavender);
+  color: var(--primary-dark);
+  font-size: 0.9rem;
+}
+
+/* Tabeller och listor */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+td {
+  padding: 0.8rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.history li:last-child {
+  border-bottom: 0;
+}
+
+/* Status */
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill-Draft {
+  background: #f1efe8;
+  color: #444441;
+}
+
+.pill-NeedsInfo {
+  background: #faeeda;
+  color: #633806;
+}
+
+.pill-Submitted {
+  background: #e6f1fb;
+  color: #0c447c;
+}
+
+.pill-AwaitingTeamLeader {
+  background: var(--lavender);
+  color: var(--primary-dark);
+}
+
+.pill-Decided {
+  background: #eaf3de;
+  color: var(--success);
+}
+
+/* Översikt */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-value {
+  color: var(--title);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Inloggning */
+
+.login {
+  max-width: 32rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+.login form {
+  margin-top: 1.5rem;
+}
+
+/* De tre testkontona på samma rad. */
+.test-accounts {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.test-accounts .button {
+  flex: 1;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* Mindre skärmar */
+
+@media (max-width: 800px) {
+  .topbar {
+    padding: 0.9rem 1.25rem;
+  }
+
+  .page {
+    padding: 1.25rem;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .test-accounts {
+    flex-wrap: wrap;
+  }
+}

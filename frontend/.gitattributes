@@ -1,0 +1,3 @@
+# Prettier kräver LF som radslut. Utan den här filen gör Git om radsluten till CRLF på Windows.
+* text=auto eol=lf
+*.png binary

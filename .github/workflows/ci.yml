@@ -27,3 +27,35 @@ jobs:
 
       - name: Kör tester
         run: dotnet test --no-build --configuration Release --verbosity normal
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v5
+
+      - name: Installera Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installera paket
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Kontrollera formatering
+        run: npm run format:check
+
+      - name: Kör tester
+        run: npm test
+
+      - name: Bygg
+        run: npm run build
