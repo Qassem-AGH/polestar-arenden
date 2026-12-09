@@ -97,6 +97,11 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
   return (await response.json()) as T
 }
 
+// Texten som visas när ett anrop misslyckas.
+export function errorMessage(error: unknown): string {
+  return error instanceof ApiError ? error.message : 'Kunde inte nå API:t. Körs det?'
+}
+
 function defaultMessage(status: number): string {
   if (status === 403) {
     return 'Du har inte behörighet att göra det här.'

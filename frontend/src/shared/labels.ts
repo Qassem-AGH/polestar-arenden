@@ -42,6 +42,24 @@ export function formatDate(value: string): string {
   })
 }
 
+export function formatDay(value: string): string {
+  return new Date(asUtc(value)).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })
+}
+
 export function formatAmount(amount: number): string {
   return `${amount.toLocaleString('sv-SE')} kr`
+}
+
+export function formatKm(kilometers: number): string {
+  return `${kilometers.toLocaleString('sv-SE')} km`
+}
+
+// Historiken sparar beslutet på engelska, till exempel "Approved, 32000 kr". Visa det på svenska.
+export function translateNote(note: string): string {
+  for (const [value, label] of Object.entries(outcomeLabels)) {
+    if (note.startsWith(`${value},`)) {
+      return label + note.slice(value.length)
+    }
+  }
+  return note
 }

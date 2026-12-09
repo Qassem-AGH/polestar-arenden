@@ -1,0 +1,100 @@
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { saveSession } from '../../api/client'
+import type { CaseDetails, CaseStatus } from '../../api/types'
+import { AuthProvider } from '../auth/AuthProvider'
+import { CaseDetailsPage } from './CaseDetailsPage'
+
+function detailsWithStatus(status: CaseStatus): CaseDetails {
+  return {
+    case: {
+      id: 1002,
+      status,
+      workshopName: 'Verkstad Göteborg',
+      vin: 'ABCDE12345FGH6789',
+      carModel: 'Polestar 3',
+      mileage: 38000,
+      faultType: 'Laddning',
+      faultDescription: 'Laddar inte med snabbladdare.',
+      estimatedCost: 12000,
+      proposedType: 'Warranty',
+      carAtWorkshop: false,
+      createdAt: '2026-12-01T09:12:00',
+      submittedAt: '2026-12-01T09:12:00',
+    },
+    history: [
+      {
+        fromStatus: null,
+        toStatus: 'Submitted',
+        userName: 'Erik Andersson',
+        note: null,
+        createdAt: '2026-12-01T09:12:00',
+      },
+    ],
+    decisions: [
+      {
+        id: 1,
+        outcome: 'PartiallyApproved',
+        type: 'Goodwill',
+        approvedAmount: 8000,
+        motivation: 'Felet täcks inte av garantin.',
+        handlerName: 'Sara Lindberg',
+        decidedAt: '2026-12-03T08:05:00',
+      },
+    ],
+  }
+}
+
+function renderPage(details: CaseDetails) {
+  // Ett nytt Response för varje anrop, eftersom ett svar bara kan läsas en gång.
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(JSON.stringify(details), { status: 200 })),
+  )
+  render(
+    <AuthProvider>
+      <MemoryRouter initialEntries={['/cases/1002']}>
+        <Routes>
+          <Route path="/cases/:id" element={<CaseDetailsPage />} />
+        </Routes>
+      </MemoryRouter>
+    </AuthProvider>,
+  )
+}
+
+describe('CaseDetailsPage', () => {
+  beforeEach(() => {
+    // Inloggad som verkstadsrådgivare (påhittat konto).
+    saveSession({
+      token: 'test-token',
+      expiresAt: '2099-01-01T00:00:00Z',
+      user: {
+        id: 1,
+        name: 'Erik Andersson',
+        email: 'erik@goteborg.verkstad.test',
+        role: 'WorkshopAdvisor',
+        workshopId: 1,
+      },
+    })
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    sessionStorage.clear()
+  })
+
+  it('shows the decision when the case is decided', async () => {
+    renderPage(detailsWithStatus('Decided'))
+
+    expect(await screen.findByText(/Delvis godkänt · Goodwill · Polestar betalar/)).toBeInTheDocument()
+    expect(screen.getByText('Motivering: Felet täcks inte av garantin.')).toBeInTheDocument()
+  })
+
+  it('hides a decision from the workshop while it waits for the team leader', async () => {
+    renderPage(detailsWithStatus('AwaitingTeamLeader'))
+
+    expect(await screen.findByText('Inget beslut än.')).toBeInTheDocument()
+    expect(screen.queryByText(/Polestar betalar/)).not.toBeInTheDocument()
+  })
+})

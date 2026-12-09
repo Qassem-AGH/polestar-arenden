@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asUtc, formatAmount, statusLabels } from './labels'
+import { asUtc, formatAmount, statusLabels, translateNote } from './labels'
 
 describe('labels', () => {
   it('shows the status in Swedish', () => {
@@ -16,5 +16,16 @@ describe('labels', () => {
 
   it('keeps a time that already has Z', () => {
     expect(asUtc('2026-12-09T19:05:49Z')).toBe('2026-12-09T19:05:49Z')
+  })
+
+  it('translates the decision in the history to Swedish', () => {
+    expect(translateNote('PartiallyApproved, 25000 kr')).toBe('Delvis godkänt, 25000 kr')
+    expect(translateNote('Approved, 32000 kr')).toBe('Godkänt, 32000 kr')
+  })
+
+  it('keeps a comment that is not a decision', () => {
+    expect(translateNote('Kontrollera att felet inte beror på en olycka.')).toBe(
+      'Kontrollera att felet inte beror på en olycka.',
+    )
   })
 })

@@ -314,6 +314,113 @@ td {
   border-bottom: 0;
 }
 
+/* Ärendelistan */
+
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table-card th {
+  padding: 0.9rem 1.75rem;
+  background: var(--lavender);
+  color: var(--primary-dark);
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.table-card td {
+  padding: 1rem 1.75rem;
+}
+
+.table-card tr:last-child td {
+  border-bottom: 0;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover td {
+  background: #faf9ff;
+}
+
+.case-link {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.chevron {
+  color: var(--muted);
+  font-size: 1.3rem;
+  text-align: right;
+}
+
+/* Formulär för nytt ärende */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.5rem;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.radio-group {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.radio-group .radio-row {
+  margin: 0.35rem 0 0;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.5rem -1.75rem -1.5rem;
+  padding: 1rem 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Ärende */
+
+.title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.title-row h1 {
+  margin: 0;
+}
+
+.case-grid {
+  margin-top: 1.5rem;
+}
+
+.decision-summary {
+  margin: 0 0 0.5rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.history-time {
+  margin-right: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 /* Status */
 
 .pill {
@@ -401,7 +508,8 @@ td {
     padding: 1.25rem;
   }
 
-  .grid-2 {
+  .grid-2,
+  .form-grid {
     grid-template-columns: 1fr;
   }
 
