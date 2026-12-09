@@ -30,12 +30,12 @@ erDiagram
         int WorkshopId FK "bara för verkstadsrådgivare"
     }
     CASE {
-        int Id PK
-        string CaseNumber
+        int Id PK "ärendenummer, börjar på 1001"
         int WorkshopId FK
         int CreatedById FK
         string Vin "chassinummer"
         string CarModel
+        int RegistrationYear "registreringsår, valfritt"
         int Mileage
         string FaultType
         string FaultDescription
@@ -114,7 +114,7 @@ flowchart LR
 |---|---|---|---|---|
 | POST | /api/auth/login | Loggar in och returnerar en JWT | Alla | US-4.1 |
 | GET | /api/cases | Listar ärenden. Verkstaden får bara sin egen verkstads. | Alla inloggade | US-1.2, MB-1 |
-| GET | /api/cases/{id} | Ett ärende med beslut, kommentarer och historik | Alla inloggade (verkstad bara egna, annars 404) | US-1.2, MB-1 |
+| GET | /api/cases/{id} | Ett ärende med beslut, kommentarer, historik och riktlinjen för goodwill | Alla inloggade (verkstad bara egna, annars 404) | US-1.2, US-2.7, MB-1, MB-5 |
 | POST | /api/cases | Skapar ett ärende som utkast eller inskickat | Verkstadsrådgivare | US-1.1, US-1.3 |
 | PUT | /api/cases/{id} | Ändrar ett ärende med status Utkast eller Behöver mer information | Verkstadsrådgivare | US-1.4, MB-3 |
 | POST | /api/cases/{id}/submit | Skickar in ett utkast eller en komplettering | Verkstadsrådgivare | US-1.3, US-1.4 |
@@ -123,10 +123,10 @@ flowchart LR
 | POST | /api/cases/{id}/decision | Fattar beslut med motivering | Handläggare | US-2.2, MB-2, MB-4 |
 | POST | /api/cases/{id}/request-info | Begär mer information från verkstaden | Handläggare | US-2.3 |
 | GET | /api/cases/{id}/similar-decisions | Tidigare beslut för samma bilmodell | Handläggare | US-2.4 |
-| POST | /api/cases/{id}/comments | Skriver en kommentar eller intern anteckning | Alla inloggade som får se ärendet | US-2.5 |
+| POST | /api/cases/{id}/comments | Skriver en kommentar, eller en intern anteckning (bara Polestar) | Alla inloggade som får se ärendet | US-2.5, MB-5 |
 | POST | /api/cases/{id}/reopen | Öppnar ett beslutat ärende igen | Handläggare | US-2.6 |
 | GET | /api/teamleader/pending | Ärenden som väntar på teamledaren | Teamledare | US-3.2 |
-| POST | /api/cases/{id}/teamleader-approval | Godkänner eller avslår ett belopp över 20 000 kr | Teamledare | US-3.2 |
+| POST | /api/cases/{id}/teamleader-approval | Godkänner eller skickar tillbaka ett beslut över 20 000 kr | Teamledare | US-3.2 |
 | GET | /api/stats | Beslutstider och mönster för en period | Teamledare | US-3.1, US-3.3 |
 
 Felkoder: **400** vid valideringsfel, **401** om användaren inte är inloggad, **403** vid fel roll eller fel status, **404** för en annan verkstads data och **409** om ärendet redan har ett beslut.
@@ -147,7 +147,7 @@ Felkoder: **400** vid valideringsfel, **401** om användaren inte är inloggad, 
 | Öppna ett beslutat ärende igen | ❌ | ✅ | ❌ |
 | Skriva kommentar | ✅ | ✅ | ✅ |
 | Skriva intern anteckning | ❌ | ✅ | ✅ |
-| Godkänna eller avslå belopp över 20 000 kr | ❌ | ❌ | ✅ |
+| Godkänna eller skicka tillbaka beslut över 20 000 kr | ❌ | ❌ | ✅ |
 | Ändra en sparad motivering | ❌ | ❌ | ❌ |
 | Se översikt och statistik | ❌ | ❌ | ✅ |
 
@@ -155,7 +155,7 @@ Felkoder: **400** vid valideringsfel, **401** om användaren inte är inloggad, 
 
 | Data | Verkstadsrådgivare | Handläggare | Teamledare |
 |---|---|---|---|
-| Ärenden | Bara den egna verkstadens | Alla inskickade | Alla inskickade |
+| Ärenden | Bara den egna verkstadens | Alla utom utkast, även beslutade | Alla utom utkast, även beslutade |
 | Utkast | Bara den egna verkstadens | Nej | Nej |
 | Beslut och motivering | Den egna verkstadens ärenden | Alla | Alla |
 | Kommentarer | Den egna verkstadens ärenden | Alla | Alla |
@@ -163,6 +163,8 @@ Felkoder: **400** vid valideringsfel, **401** om användaren inte är inloggad, 
 | Historik | Den egna verkstadens ärenden | Alla | Alla |
 | Statistik och beslutstider | Nej | Nej | Ja |
 | Beslutstid per handläggare | Nej | Nej | Ja, bara som stöd |
+
+Handläggare och teamledare ser alla ärenden som har skickats in, både de som väntar på beslut och de som redan är beslutade. Utkast syns bara för den egna verkstaden.
 
 Allt annat nekas: **401** utan inloggning, **403** för fel roll och **404** för en annan verkstads ärenden, så att verkstaden inte ens får veta att ärendet finns.
 

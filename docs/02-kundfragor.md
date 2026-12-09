@@ -38,13 +38,13 @@ Mina frågor till kunden, kundens svar och vad varje svar ändrade i min lösnin
 
 **Svar:** Nej. Handläggarna kan skriva interna anteckningar som verkstaden inte ser.
 
-**Vad svaret ändrade:** Nytt: interna anteckningar för handläggare. De finns i behörighetsmatrisen, och det blev en missbruksberättelse att verkstaden inte får se dem.
+**Vad svaret ändrade:** Nytt: interna anteckningar för handläggare. De finns i behörighetsmatrisen, och det blev en missbruksberättelse (MB-5) att verkstaden inte får se dem.
 
 ### 7. Får teamledaren ändra ett beslut som en handläggare har tagit?
 
 **Svar:** Nej, teamledaren godkänner eller avslår stora belopp men ändrar inte handläggarens motivering.
 
-**Vad svaret ändrade:** Teamledaren fick en ny uppgift: godkänna eller avslå beslut över 20 000 kr (status Väntar på teamledare). Teamledaren kan inte ändra motiveringen.
+**Vad svaret ändrade:** Teamledaren fick en ny uppgift: godkänna beslut över 20 000 kr eller skicka tillbaka dem till handläggaren (status Väntar på teamledare, US-3.2). Teamledaren kan inte ändra motiveringen.
 
 ### 8. Ska verkstaden och handläggaren kunna chatta i ärendet, i stället för mejl och telefon?
 
@@ -73,11 +73,11 @@ Mina frågor till kunden, kundens svar och vad varje svar ändrade i min lösnin
 | Hur mäts beslutstiden? | Från inskickat till beslut, minus tiden hos verkstaden. Mål: två arbetsdagar. | Blev mätvärde 1 i den tekniska planen. |
 | Vad är viktigast? | Skapa ärende, besluta med motivering och se beslutstiden. | Detta är mina Must-stories. |
 | Hur får handläggaren sina ärenden? | Gemensam kö, äldst först. Bilen står kvar: de ärendena går först. | Ny kryssruta "Bilen står kvar" och sortering i kön. |
-| Vem bestämmer garanti eller goodwill? | Verkstaden föreslår, handläggaren bestämmer. Goodwill: yngre än 5 år och under 100 000 km. | Handläggaren kan ändra typ. Riktlinjen visas vid beslut (Should). |
+| Vem bestämmer garanti eller goodwill? | Verkstaden föreslår, handläggaren bestämmer. Goodwill: yngre än 5 år och under 100 000 km. | Handläggaren kan ändra typ. Ärendet fick fältet registreringsår, och riktlinjen visas i vyn Ärende – beslut med en markering om bilen inte uppfyller den (US-2.7, Should). |
 | Vilka mönster vill ni se? | Samma fel på samma modell, antal ärenden per verkstad och beslutstid. | Teamledarens översikt (UC-4). |
 | Utkast? | Ja. | Status Utkast i UC-1. |
-| Flera ärenden på samma bil? | Visa en varning om ett öppet ärende finns på samma chassinummer. | Varning i UC-1 (Should). |
+| Flera ärenden på samma bil? | Visa en varning om ett öppet ärende finns på samma chassinummer. | Varning i UC-1 (Could). |
 | Notiser? | En notislista i appen räcker. | Notiser är Could. |
 | Kan ärenden flyttas? | Ja, teamledaren kan flytta ett ärende till en annan handläggare. | Could för teamledaren. |
-| Sök och filter? | Sök på chassinummer, filtrera på status, typ, verkstad och datum. | Sök och filter är Should. |
+| Sök och filter? | Sök på chassinummer, filtrera på status, typ, verkstad och datum. | Sök och filter är Could. |
 | Förtydligande: vem ser beslutstid per handläggare? | Bara teamledaren. Handläggare ser inte varandras siffror, och verkstäder ser ingen statistik alls. | Står i behörighetsmatrisen i den tekniska planen: bara teamledaren ser statistik och beslutstid per handläggare. |

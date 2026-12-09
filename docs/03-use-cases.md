@@ -25,6 +25,7 @@ flowchart LR
     HL --- UC3
     HL --- UC5
     TL --- UC4
+    TL --- UC5
     TL --- UC6
 ```
 
@@ -41,7 +42,7 @@ stateDiagram-v2
     Inskickat --> Beslutat: Handläggaren beslutar
     Inskickat --> Teamledare: Beslut över 20 000 kr
     Teamledare --> Beslutat: Teamledaren godkänner
-    Teamledare --> Inskickat: Teamledaren avslår
+    Teamledare --> Inskickat: Teamledaren skickar tillbaka
     Beslutat --> Inskickat: Handläggaren öppnar igen
 ```
 
@@ -55,10 +56,12 @@ stateDiagram-v2
 
 1. Verkstadsrådgivaren klickar på "Nytt ärende".
 2. Systemet visar ett formulär.
-3. Verkstadsrådgivaren fyller i chassinummer, bilmodell, mätarställning, feltyp, felbeskrivning, uppskattad kostnad, föreslagen typ (garanti eller goodwill) och om bilen står kvar på verkstaden.
+3. Verkstadsrådgivaren fyller i chassinummer, bilmodell, registreringsår, mätarställning, feltyp, felbeskrivning, uppskattad kostnad, föreslagen typ (garanti eller goodwill) och om bilen står kvar på verkstaden.
 4. Verkstadsrådgivaren klickar på "Skicka in".
 5. Systemet kontrollerar att de obligatoriska fälten är ifyllda: chassinummer, mätarställning, felbeskrivning, uppskattad kostnad och typ.
 6. Systemet sparar ärendet med status "Inskickat", sparar tiden och visar ärendenumret.
+
+Registreringsår är valfritt, eftersom kunden inte nämnde det bland de obligatoriska fälten. Det behövs för att visa riktlinjen för goodwill i UC-3.
 
 **Alternativa flöden:**
 
@@ -108,7 +111,7 @@ stateDiagram-v2
 1. Handläggaren öppnar kön.
 2. Systemet visar inskickade ärenden, äldst först. Ärenden där bilen står kvar på verkstaden visas överst.
 3. Handläggaren klickar på ett ärende.
-4. Systemet visar all information om ärendet, historiken och tidigare beslut för samma bilmodell.
+4. Systemet visar all information om ärendet, historiken, tidigare beslut för samma bilmodell och riktlinjen för goodwill: bilen ska vara yngre än 5 år och ha gått under 100 000 km. Systemet markerar om bilen inte uppfyller riktlinjen, eller om registreringsår saknas.
 5. Handläggaren bestämmer typ (garanti eller goodwill) och väljer ett beslut: godkänt, delvis godkänt eller avslaget.
 6. Handläggaren skriver en motivering och klickar på "Spara beslut".
 7. Systemet sparar beslutet, ändrar status till "Beslutat" och sparar i historiken vem som beslutade och när.
@@ -152,7 +155,7 @@ stateDiagram-v2
 
 ## UC-5: Kommentera ärende
 
-**Aktör:** Verkstadsrådgivare och handläggare
+**Aktör:** Verkstadsrådgivare, handläggare och teamledare
 
 **Förvillkor:** Användaren är inloggad och kan se ärendet.
 
@@ -164,13 +167,13 @@ stateDiagram-v2
 
 **Alternativa flöden:**
 
-- 2a. Handläggaren markerar kommentaren som "Intern anteckning". Systemet visar den bara för Polestar.
+- 2a. Handläggaren eller teamledaren markerar kommentaren som "Intern anteckning". Systemet visar den bara för Polestar.
 
 **Felflöden:**
 
 - 1a. Användaren är inte inloggad. Systemet nekar med 401.
 - 2b. Kommentaren är tom. Systemet sparar ingenting och visar ett felmeddelande.
-- 3a. En verkstadsrådgivare försöker läsa interna anteckningar, till exempel direkt via API:t. Systemet skickar aldrig interna anteckningar till verkstaden.
+- 3a. En verkstadsrådgivare försöker läsa interna anteckningar, till exempel direkt via API:t. Systemet skickar aldrig interna anteckningar till verkstaden (MB-5).
 
 ## UC-6: Godkänna stora belopp
 
@@ -180,15 +183,15 @@ stateDiagram-v2
 
 **Huvudflöde:**
 
-1. Teamledaren öppnar listan "Väntar på teamledare".
+1. Teamledaren öppnar listan "Väntar på ditt godkännande" i översikten.
 2. Teamledaren klickar på ett ärende.
-3. Systemet visar ärendet, handläggarens beslut, belopp och motivering.
+3. Systemet visar vyn "Ärende – teamledare" med ärendet, handläggarens beslut, belopp och motivering.
 4. Teamledaren klickar på "Godkänn".
 5. Systemet ändrar status till "Beslutat" och sparar i historiken vem som godkände och när.
 
 **Alternativa flöden:**
 
-- 4a. Teamledaren klickar på "Avslå" och skriver en kommentar. Systemet ändrar status till "Inskickat", så att handläggaren kan fatta ett nytt beslut.
+- 4a. Teamledaren klickar på "Skicka tillbaka" och skriver en kommentar. Systemet ändrar status till "Inskickat", så att handläggaren kan fatta ett nytt beslut. Det gamla beslutet finns kvar i historiken.
 
 **Felflöden:**
 

@@ -1,6 +1,6 @@
 # User stories
 
-Prioritet enligt MoSCoW: Must, Should, Could och Won't. Must-stories löser kundens huvudproblem: skapa ärende, besluta med motivering och se beslutstiden (kundens svar 7 december).
+Prioritet enligt MoSCoW: Must, Should, Could och Won't. Must-stories löser kundens huvudproblem: skapa ärende, besluta med motivering och se beslutstiden (kundens svar 7 december). US-3.2 är också Must, eftersom ärenden över 20 000 kr annars fastnar i status "Väntar på teamledare".
 
 ## Epic 1: Skapa och följa ärenden
 
@@ -70,13 +70,14 @@ Som handläggare vill jag se alla inskickade ärenden i en gemensam kö så att 
 
 Som handläggare vill jag godkänna, delvis godkänna eller avslå ett ärende med en motivering så att verkstaden får ett tydligt svar.
 
-**Prioritet:** Must · **Use case:** UC-3 · **Vy:** Ärende · **Issue:** [#17](https://github.com/Qassem-AGH/polestar-arenden/issues/17)
+**Prioritet:** Must · **Use case:** UC-3 · **Vy:** Ärende – beslut · **Issue:** [#17](https://github.com/Qassem-AGH/polestar-arenden/issues/17)
 
 **Acceptanskriterier:**
 
 - Givet ett inskickat ärende, när jag väljer ett beslut, skriver en motivering och klickar på "Spara beslut", så får ärendet status "Beslutat" och historiken visar vem som beslutade och när.
 - Givet att motiveringen är tom, när jag klickar på "Spara beslut", så sparas inget beslut och jag ser ett felmeddelande.
 - Givet att jag väljer "Delvis godkänt", när beloppet saknas eller är större än den uppskattade kostnaden, så sparas inget beslut.
+- Givet att Polestar betalar mer än 20 000 kr, när jag klickar på "Spara beslut", så får ärendet status "Väntar på teamledare" i stället för "Beslutat" (se US-3.2).
 
 ### US-2.3: Begära mer information
 
@@ -123,6 +124,20 @@ Som handläggare vill jag öppna ett beslutat ärende igen när ny information k
 - Givet ett beslutat ärende, när jag klickar på "Öppna igen", så får det status "Inskickat" och historiken visar vem som öppnade det och när.
 - Givet att ärendet öppnas igen, när jag tittar i historiken, så finns det gamla beslutet kvar.
 
+### US-2.7: Se riktlinjen för goodwill
+
+Som handläggare vill jag se Polestars riktlinje för goodwill när jag beslutar så att jag bedömer goodwill på samma sätt varje gång.
+
+**Prioritet:** Should · **Use case:** UC-1, UC-3 · **Vy:** Nytt ärende, Ärende – beslut · **Issue:** [#38](https://github.com/Qassem-AGH/polestar-arenden/issues/38)
+
+**Acceptanskriterier:**
+
+- Givet att verkstaden skapar ett ärende, när den fyller i formuläret, så kan den ange bilens registreringsår.
+- Givet ett ärende, när jag öppnar det för beslut, så ser jag riktlinjen: bilen ska vara yngre än 5 år och ha gått under 100 000 km.
+- Givet att bilen är 5 år eller äldre eller har gått 100 000 km eller mer, när jag öppnar ärendet, så ser jag att bilen inte uppfyller riktlinjen.
+- Givet att registreringsår saknas, när jag öppnar ärendet, så ser jag att åldern inte kan kontrolleras.
+- Givet att bilen inte uppfyller riktlinjen, när jag väljer goodwill, så kan jag ändå spara beslutet, eftersom riktlinjen är ett stöd.
+
 ## Epic 3: Översikt och godkännande
 
 ### US-3.1: Se beslutstider
@@ -139,15 +154,15 @@ Som teamledare vill jag se hur lång tid besluten tar så att jag kan följa om 
 
 ### US-3.2: Godkänna beslut över 20 000 kr
 
-Som teamledare vill jag godkänna eller avslå beslut över 20 000 kr så att stora belopp alltid granskas av två personer.
+Som teamledare vill jag godkänna beslut över 20 000 kr eller skicka tillbaka dem till handläggaren så att stora belopp alltid granskas av två personer.
 
-**Prioritet:** Should · **Use case:** UC-6 · **Vy:** Väntar på teamledare · **Issue:** [#23](https://github.com/Qassem-AGH/polestar-arenden/issues/23)
+**Prioritet:** Must · **Use case:** UC-6 · **Vy:** Översikt, Ärende – teamledare · **Issue:** [#23](https://github.com/Qassem-AGH/polestar-arenden/issues/23)
 
 **Acceptanskriterier:**
 
 - Givet att en handläggare godkänner mer än 20 000 kr, när beslutet sparas, så får ärendet status "Väntar på teamledare".
 - Givet ett ärende som väntar på mig, när jag klickar på "Godkänn", så får det status "Beslutat" och historiken visar mitt namn och tiden.
-- Givet ett ärende som väntar på mig, när jag klickar på "Avslå" och skriver en kommentar, så går ärendet tillbaka till status "Inskickat".
+- Givet ett ärende som väntar på mig, när jag klickar på "Skicka tillbaka" och skriver en kommentar, så går ärendet tillbaka till status "Inskickat" och det gamla beslutet finns kvar i historiken.
 
 ### US-3.3: Se mönster
 
@@ -219,6 +234,17 @@ Som handläggare försöker jag ändra ett beslut i efterhand utan att det syns 
 
 - Givet ett ärende med status "Beslutat", när jag anropar POST /api/cases/{id}/decision igen, så får jag 409 och beslutet ändras inte.
 - Givet att ett ärende har öppnats igen, när jag tittar i historiken, så syns det gamla beslutet, vem som öppnade ärendet och när.
+
+### MB-5: Läsa interna anteckningar
+
+Som verkstadsrådgivare försöker jag läsa handläggarnas interna anteckningar genom att anropa API:t direkt.
+
+**Use case:** UC-5 · **Issue:** [#37](https://github.com/Qassem-AGH/polestar-arenden/issues/37)
+
+**Det här ska nekas:**
+
+- Givet ett ärende med interna anteckningar, när jag som verkstadsrådgivare anropar GET /api/cases/{id}, så finns inga interna anteckningar i svaret.
+- Givet att jag är verkstadsrådgivare, när jag försöker spara en intern anteckning med POST /api/cases/{id}/comments, så får jag 403.
 
 ## Övriga önskemål från kunden
 
