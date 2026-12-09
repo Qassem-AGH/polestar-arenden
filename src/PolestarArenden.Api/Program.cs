@@ -20,6 +20,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICaseService, CaseService>();
 builder.Services.AddScoped<IDecisionService, DecisionService>();
 builder.Services.AddScoped<IStatsService, StatsService>();
+builder.Services.AddScoped<ITeamLeaderService, TeamLeaderService>();
 
 // Felhantering: undantag blir ProblemDetails (404, 409, 400 eller 500)
 builder.Services.AddProblemDetails();

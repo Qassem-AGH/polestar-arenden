@@ -215,3 +215,90 @@ Authorization: Bearer {{johan.response.body.$.token}}
 ### 24. Sara försöker se beslutstiderna (ska ge 403)
 GET {{host}}/api/stats
 Authorization: Bearer {{sara.response.body.$.token}}
+
+
+### 25. Erik skickar in ett ärende över 20 000 kr
+# @name stort
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 3",
+  "mileage": 30000,
+  "faultType": "Drivlina",
+  "faultDescription": "Elmotorn låter och tappar kraft.",
+  "estimatedCost": 32000,
+  "proposedType": "Warranty",
+  "carAtWorkshop": true,
+  "submit": true
+}
+
+### 26. Sara godkänner 32 000 kr (ska ge status AwaitingTeamLeader)
+POST {{host}}/api/cases/{{stort.response.body.$.id}}/decision
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "outcome": "Approved",
+  "type": "Warranty",
+  "motivation": "Felet täcks av garantin för drivlinan."
+}
+
+### 27. Johan ser listan som väntar på honom (ska ge 200)
+GET {{host}}/api/teamleader/pending
+Authorization: Bearer {{johan.response.body.$.token}}
+
+### 28. Johan skickar tillbaka utan kommentar (ska ge 400)
+POST {{host}}/api/cases/{{stort.response.body.$.id}}/teamleader-approval
+Authorization: Bearer {{johan.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "action": "SendBack"
+}
+
+### 29. Johan skickar tillbaka med kommentar (ska ge 200 och status Submitted)
+POST {{host}}/api/cases/{{stort.response.body.$.id}}/teamleader-approval
+Authorization: Bearer {{johan.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "action": "SendBack",
+  "comment": "Kontrollera att felet inte beror på en olycka."
+}
+
+### 30. Sara beslutar igen: delvis godkänt 25 000 kr (ska ge status AwaitingTeamLeader)
+POST {{host}}/api/cases/{{stort.response.body.$.id}}/decision
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "outcome": "PartiallyApproved",
+  "type": "Warranty",
+  "approvedAmount": 25000,
+  "motivation": "Ingen olycka. En del av kostnaden gäller slitage."
+}
+
+### 31. Johan godkänner (ska ge 200 och status Decided)
+POST {{host}}/api/cases/{{stort.response.body.$.id}}/teamleader-approval
+Authorization: Bearer {{johan.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "action": "Approve"
+}
+
+### 32. Johan godkänner igen (ska ge 409)
+POST {{host}}/api/cases/{{stort.response.body.$.id}}/teamleader-approval
+Authorization: Bearer {{johan.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "action": "Approve"
+}
+
+### 33. Historiken visar båda besluten och Johans namn (US-3.2)
+GET {{host}}/api/cases/{{stort.response.body.$.id}}
+Authorization: Bearer {{johan.response.body.$.token}}
