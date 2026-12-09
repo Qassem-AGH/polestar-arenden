@@ -10,7 +10,10 @@ namespace PolestarArenden.Api.Controllers;
 [ApiController]
 [Route("api/cases")]
 [Authorize]
-public class CasesController(ICaseService caseService, IDecisionService decisionService) : ControllerBase
+public class CasesController(
+    ICaseService caseService,
+    IDecisionService decisionService,
+    ITeamLeaderService teamLeaderService) : ControllerBase
 {
     // GET /api/cases – verkstaden ser sina egna ärenden, Polestar ser alla inskickade (US-1.2)
     [HttpGet]
@@ -52,6 +55,15 @@ public class CasesController(ICaseService caseService, IDecisionService decision
     public async Task<ActionResult<DecisionResponse>> Decide(int id, DecisionRequest request)
     {
         var result = await decisionService.DecideAsync(id, request, User.GetUserId());
+        return Ok(result);
+    }
+
+    // POST /api/cases/1001/teamleader-approval – teamledaren godkänner eller skickar tillbaka (US-3.2)
+    [HttpPost("{id:int}/teamleader-approval")]
+    [Authorize(Roles = Roles.TeamLeader)]
+    public async Task<ActionResult<TeamLeaderApprovalResponse>> ReviewDecision(int id, TeamLeaderApprovalRequest request)
+    {
+        var result = await teamLeaderService.ReviewAsync(id, request, User.GetUserId());
         return Ok(result);
     }
 }
