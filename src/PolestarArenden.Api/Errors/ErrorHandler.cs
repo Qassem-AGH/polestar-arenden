@@ -16,6 +16,11 @@ public class ErrorHandler(ILogger<ErrorHandler> logger) : IExceptionHandler
                 Status = StatusCodes.Status404NotFound,
                 Title = e.Message,
             },
+            ForbiddenException e => new ProblemDetails
+            {
+                Status = StatusCodes.Status403Forbidden,
+                Title = e.Message,
+            },
             ConflictException e => new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,

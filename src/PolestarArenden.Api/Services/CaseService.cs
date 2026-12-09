@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using PolestarArenden.Api.Data;
 using PolestarArenden.Api.Dtos;
+using PolestarArenden.Api.Errors;
 using PolestarArenden.Api.Models;
 
 namespace PolestarArenden.Api.Services;
@@ -24,6 +25,26 @@ public class CaseService(AppDbContext db) : ICaseService
         return db.Cases.Where(c => c.Status != CaseStatus.Draft);
     }
 
+    // Samma fält används när ett ärende skapas och när det ändras.
+    private static void CopyFields(CreateCaseRequest request, Case target)
+    {
+        target.Vin = request.Vin.Trim().ToUpperInvariant();
+        target.CarModel = request.CarModel.Trim();
+        target.Mileage = request.Mileage!.Value;
+        target.FaultType = request.FaultType.Trim();
+        target.FaultDescription = request.FaultDescription.Trim();
+        target.EstimatedCost = request.EstimatedCost!.Value;
+        target.ProposedType = request.ProposedType;
+        target.CarAtWorkshop = request.CarAtWorkshop;
+    }
+
+    // MB-1: en annan verkstads ärende ger samma svar som ett ärende som inte finns.
+    private async Task<Case> FindOwnCaseAsync(int id, int workshopId)
+    {
+        return await db.Cases.SingleOrDefaultAsync(c => c.Id == id && c.WorkshopId == workshopId)
+            ?? throw new NotFoundException("Ärendet finns inte.");
+    }
+
     public async Task<CaseDto> CreateAsync(CreateCaseRequest request, int userId, int workshopId)
     {
         var now = DateTime.UtcNow;
@@ -33,18 +54,11 @@ public class CaseService(AppDbContext db) : ICaseService
         {
             WorkshopId = workshopId,
             CreatedById = userId,
-            Vin = request.Vin.Trim().ToUpperInvariant(),
-            CarModel = request.CarModel.Trim(),
-            Mileage = request.Mileage!.Value,
-            FaultType = request.FaultType.Trim(),
-            FaultDescription = request.FaultDescription.Trim(),
-            EstimatedCost = request.EstimatedCost!.Value,
-            ProposedType = request.ProposedType,
-            CarAtWorkshop = request.CarAtWorkshop,
             Status = status,
             CreatedAt = now,
             SubmittedAt = request.Submit ? now : null,
         };
+        CopyFields(request, newCase);
 
         // Historiken börjar med att ärendet skapas.
         newCase.Events.Add(new CaseEvent
@@ -86,15 +100,14 @@ public class CaseService(AppDbContext db) : ICaseService
             .ToListAsync();
 
         var decisions = await db.Decisions
-    .Where(d => d.CaseId == id)
-    .OrderBy(d => d.DecidedAt)
-    .Select(d => new DecisionDto(d.Id, d.Outcome, d.Type, d.ApprovedAmount,
-        d.Motivation, d.Handler!.Name, d.DecidedAt))
-    .ToListAsync();
+            .Where(d => d.CaseId == id)
+            .OrderBy(d => d.DecidedAt)
+            .Select(d => new DecisionDto(d.Id, d.Outcome, d.Type, d.ApprovedAmount,
+                d.Motivation, d.Handler!.Name, d.DecidedAt))
+            .ToListAsync();
 
         return new CaseDetailsDto(caseDto, history, decisions);
     }
-
 
     public async Task<IReadOnlyList<CaseDto>> GetQueueAsync()
     {
@@ -104,5 +117,50 @@ public class CaseService(AppDbContext db) : ICaseService
             .ThenBy(c => c.SubmittedAt)
             .Select(AsDto)
             .ToListAsync();
+    }
+
+    public async Task<CaseDto> UpdateAsync(int id, CreateCaseRequest request, int userId, int workshopId)
+    {
+        var theCase = await FindOwnCaseAsync(id, workshopId);
+
+        // MB-3: ett inskickat eller beslutat ärende får inte ändras.
+        if (theCase.Status != CaseStatus.Draft && theCase.Status != CaseStatus.NeedsInfo)
+            throw new ForbiddenException("Ärendet är inskickat och kan inte ändras.");
+
+        CopyFields(request, theCase);
+
+        if (request.Submit)
+        {
+            var now = DateTime.UtcNow;
+            db.CaseEvents.Add(new CaseEvent
+            {
+                CaseId = theCase.Id,
+                UserId = userId,
+                FromStatus = theCase.Status,
+                ToStatus = CaseStatus.Submitted,
+                CreatedAt = now,
+            });
+
+            theCase.Status = CaseStatus.Submitted;
+
+            // Beslutstiden räknas från första gången ärendet skickades in.
+            theCase.SubmittedAt ??= now;
+        }
+
+        await db.SaveChangesAsync();
+
+        return await db.Cases.Where(c => c.Id == id).Select(AsDto).SingleAsync();
+    }
+
+    public async Task DeleteAsync(int id, int workshopId)
+    {
+        var theCase = await FindOwnCaseAsync(id, workshopId);
+
+        // MB-3: bara utkast får tas bort. Ett inskickat ärende finns kvar.
+        if (theCase.Status != CaseStatus.Draft)
+            throw new ForbiddenException("Bara utkast kan tas bort.");
+
+        db.Cases.Remove(theCase);
+        await db.SaveChangesAsync();
     }
 }

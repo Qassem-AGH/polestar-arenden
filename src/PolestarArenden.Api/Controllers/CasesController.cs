@@ -49,6 +49,32 @@ public class CasesController(
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
+    // PUT /api/cases/1001 – ändra ett utkast eller komplettera ett ärende (US-1.4, MB-3)
+    [HttpPut("{id:int}")]
+    [Authorize(Roles = Roles.WorkshopAdvisor)]
+    public async Task<ActionResult<CaseDto>> Update(int id, CreateCaseRequest request)
+    {
+        var workshopId = User.GetWorkshopId();
+        if (workshopId is null)
+            return Forbid();
+
+        var updated = await caseService.UpdateAsync(id, request, User.GetUserId(), workshopId.Value);
+        return Ok(updated);
+    }
+
+    // DELETE /api/cases/1001 – bara utkast får tas bort (MB-3)
+    [HttpDelete("{id:int}")]
+    [Authorize(Roles = Roles.WorkshopAdvisor)]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var workshopId = User.GetWorkshopId();
+        if (workshopId is null)
+            return Forbid();
+
+        await caseService.DeleteAsync(id, workshopId.Value);
+        return NoContent();
+    }
+
     // POST /api/cases/1001/decision – bara handläggare får besluta (US-2.2, MB-2, MB-4)
     [HttpPost("{id:int}/decision")]
     [Authorize(Roles = Roles.Handler)]
