@@ -1,0 +1,24 @@
+import { apiFetch } from '../../../api/client'
+import type { Case, CaseDetails, CaseRequest } from '../../../api/types'
+
+// Anropen för ärenden. Samma endpoints som i PolestarArenden.Api.http.
+
+export function getCases(): Promise<Case[]> {
+  return apiFetch<Case[]>('/api/cases')
+}
+
+export function getCase(id: number): Promise<CaseDetails> {
+  return apiFetch<CaseDetails>(`/api/cases/${id}`)
+}
+
+export function createCase(request: CaseRequest): Promise<Case> {
+  return apiFetch<Case>('/api/cases', { method: 'POST', body: request })
+}
+
+export function updateCase(id: number, request: CaseRequest): Promise<Case> {
+  return apiFetch<Case>(`/api/cases/${id}`, { method: 'PUT', body: request })
+}
+
+export function deleteCase(id: number): Promise<void> {
+  return apiFetch<void>(`/api/cases/${id}`, { method: 'DELETE' })
+}
