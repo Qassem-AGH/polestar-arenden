@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { ApiError, errorMessage } from '../../api/client'
 import type { CaseType } from '../../api/types'
 import { FieldError } from '../../components/FieldError'
+import { firstError } from '../../shared/fieldErrors'
 import { createCase } from './api/casesApi'
 
 const carModels = ['Polestar 2', 'Polestar 3', 'Polestar 4']
@@ -45,10 +46,8 @@ export function NewCasePage() {
     setForm((current) => ({ ...current, [field]: value }))
   }
 
-  // API:t skickar felen med fältets namn i C#, till exempel "Vin" eller "EstimatedCost".
   function errorFor(field: string): string | undefined {
-    const key = Object.keys(fieldErrors).find((name) => name.toLowerCase() === field.toLowerCase())
-    return key ? fieldErrors[key][0] : undefined
+    return firstError(fieldErrors, field)
   }
 
   async function handleSubmit(event: FormEvent) {

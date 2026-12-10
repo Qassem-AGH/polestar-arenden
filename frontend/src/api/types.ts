@@ -79,6 +79,12 @@ export type DecisionRequest = {
   motivation: string
 }
 
+export type DecisionResponse = {
+  caseId: number
+  status: CaseStatus
+  decision: Decision
+}
+
 export type Stats = {
   decidedCount: number
   averageWorkingDays: number | null

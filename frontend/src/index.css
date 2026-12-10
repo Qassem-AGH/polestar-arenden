@@ -457,6 +457,17 @@ td {
   color: var(--success);
 }
 
+/* Kö och beslut */
+
+.pill-car {
+  background: var(--lavender);
+  color: var(--primary-dark);
+}
+
+.input-short {
+  max-width: 14rem;
+}
+
 /* Översikt */
 
 .stats {

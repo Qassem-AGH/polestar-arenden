@@ -8,6 +8,7 @@ import { StartRedirect } from './features/auth/StartRedirect'
 import { CaseDetailsPage } from './features/cases/CaseDetailsPage'
 import { CasesPage } from './features/cases/CasesPage'
 import { NewCasePage } from './features/cases/NewCasePage'
+import { QueuePage } from './features/queue/QueuePage'
 
 // Alla vyer i webbappen. Varje roll har sin egen startsida.
 export default function App() {
@@ -30,7 +31,7 @@ export default function App() {
               </Route>
 
               <Route element={<RequireRole roles={['Handler']} />}>
-                <Route path="queue" element={<PlaceholderPage title="Kö" />} />
+                <Route path="queue" element={<QueuePage />} />
               </Route>
 
               <Route element={<RequireRole roles={['TeamLeader']} />}>
