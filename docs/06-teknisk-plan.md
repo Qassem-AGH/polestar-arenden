@@ -106,7 +106,7 @@ flowchart LR
 | **Services** | Affärsreglerna: statusbyten, regeln om 20 000 kr, att verkstaden bara ser sin egen data. |
 | **EF Core** | Databasen med migreringar och seedade konton och testdata. |
 
-**Databas:** SQL Server. Lokalt körs den med LocalDB eller i Docker, och i drift med Azure SQL Database.
+**Databas:** SQL Server. Lokalt körs den med LocalDB, och i drift hos MonsterASP.NET. Planen var först Azure SQL Database, men Azure for Students kunde inte bekräfta mitt student-id.
 
 ## API-endpoints
 
