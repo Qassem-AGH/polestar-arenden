@@ -59,6 +59,10 @@ using (var scope = app.Services.CreateScope())
         db.Database.EnsureCreated();
 
     DbSeeder.Seed(db);
+
+    // Påhittade ärenden till demon. Integrationstesterna stänger av det (se ApiFactory).
+    if (app.Configuration.GetValue("SeedDemoData", false))
+        DbSeeder.SeedDemoCases(db);
 }
 
 app.UseExceptionHandler();
@@ -69,12 +73,22 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
+    app.UseHsts();
     app.UseHttpsRedirection();
 }
+
+// Webbappen (React) byggs till wwwroot och skickas från samma adress som API:t.
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Okända adresser under /api ger 404. Alla andra adresser går till webbappen,
+// som själv visar rätt vy (React Router), till exempel /cases/1001.
+app.MapFallback("/api/{**path}", () => Results.NotFound());
+app.MapFallbackToFile("index.html");
 
 app.Run();
 

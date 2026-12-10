@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Webbappen som "npm run build" bygger in i API:t
+src/PolestarArenden.Api/wwwroot/
+
+# Inställningar och hemligheter för driften. Finns bara på din egen dator.
+src/PolestarArenden.Api/appsettings.Production.json
