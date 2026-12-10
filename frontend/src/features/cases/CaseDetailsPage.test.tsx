@@ -109,4 +109,23 @@ describe('CaseDetailsPage', () => {
     expect(await screen.findByRole('button', { name: 'Spara beslut' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /tillbaka till kön/i })).toBeInTheDocument()
   })
+
+  it('lets the team leader approve or send back a decision over 20 000 kr', async () => {
+    saveSession({
+      token: 'test-token',
+      expiresAt: '2099-01-01T00:00:00Z',
+      user: {
+        id: 4,
+        name: 'Johan Karlsson',
+        email: 'johan@arenden.test',
+        role: 'TeamLeader',
+        workshopId: null,
+      },
+    })
+    renderPage(detailsWithStatus('AwaitingTeamLeader'))
+
+    expect(await screen.findByText('Handläggarens beslut')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Godkänn' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Skicka tillbaka' })).toBeInTheDocument()
+  })
 })

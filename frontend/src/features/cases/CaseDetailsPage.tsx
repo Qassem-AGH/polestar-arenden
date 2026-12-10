@@ -17,6 +17,7 @@ import { useLoad } from '../../shared/useLoad'
 import { startPaths, useAuth } from '../auth/authContext'
 import { deleteCase, getCase, updateCase } from './api/casesApi'
 import { DecisionForm } from './components/DecisionForm'
+import { TeamLeaderReview } from './components/TeamLeaderReview'
 
 const backLabels: Record<Role, string> = {
   WorkshopAdvisor: 'Tillbaka till ärenden',
@@ -70,6 +71,9 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
   // Handläggaren fattar beslut när ärendet är inskickat (US-2.2).
   const canDecide = role === 'Handler' && theCase.status === 'Submitted'
 
+  // Teamledaren granskar beslut över 20 000 kr (US-3.2).
+  const canReview = role === 'TeamLeader' && theCase.status === 'AwaitingTeamLeader'
+
   return (
     <>
       <div className="title-row">
@@ -94,7 +98,7 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
 
           {(decision || !canDecide) && (
             <div className="card">
-              <h2>{canDecide ? 'Förra beslutet' : 'Beslut'}</h2>
+              <h2>{canDecide ? 'Förra beslutet' : canReview ? 'Handläggarens beslut' : 'Beslut'}</h2>
               {decision ? (
                 <>
                   <p className="decision-summary">
@@ -105,7 +109,7 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
                   <p className="muted">
                     Beslutat {formatDate(decision.decidedAt)} av {decision.handlerName}
                   </p>
-                  {theCase.status === 'AwaitingTeamLeader' && (
+                  {theCase.status === 'AwaitingTeamLeader' && !canReview && (
                     <p className="info">Beloppet är över 20 000 kr och väntar på teamledarens godkännande.</p>
                   )}
                   {theCase.status === 'Submitted' && (
@@ -119,6 +123,8 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
               )}
             </div>
           )}
+
+          {canReview && <TeamLeaderReview theCase={theCase} onReviewed={onChanged} />}
         </div>
 
         <div>
