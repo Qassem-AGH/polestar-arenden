@@ -16,6 +16,7 @@ import {
 import { useLoad } from '../../shared/useLoad'
 import { startPaths, useAuth } from '../auth/authContext'
 import { deleteCase, getCase, updateCase } from './api/casesApi'
+import { DecisionForm } from './components/DecisionForm'
 
 const backLabels: Record<Role, string> = {
   WorkshopAdvisor: 'Tillbaka till ärenden',
@@ -66,6 +67,9 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
   // Verkstaden ser beslutet först när det är klart. Polestar ser det även när det väntar på teamledaren.
   const decision = role === 'WorkshopAdvisor' && theCase.status !== 'Decided' ? undefined : latestDecision
 
+  // Handläggaren fattar beslut när ärendet är inskickat (US-2.2).
+  const canDecide = role === 'Handler' && theCase.status === 'Submitted'
+
   return (
     <>
       <div className="title-row">
@@ -86,26 +90,35 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
             <DraftActions theCase={theCase} onChanged={onChanged} />
           )}
 
-          <div className="card">
-            <h2>Beslut</h2>
-            {decision ? (
-              <>
-                <p className="decision-summary">
-                  {outcomeLabels[decision.outcome]} · {typeLabels[decision.type]} · Polestar betalar{' '}
-                  {formatAmount(decision.approvedAmount)}
-                </p>
-                <p>Motivering: {decision.motivation}</p>
-                <p className="muted">
-                  Beslutat {formatDate(decision.decidedAt)} av {decision.handlerName}
-                </p>
-                {theCase.status === 'AwaitingTeamLeader' && (
-                  <p className="info">Beloppet är över 20 000 kr och väntar på teamledarens godkännande.</p>
-                )}
-              </>
-            ) : (
-              <p className="muted">Inget beslut än.</p>
-            )}
-          </div>
+          {canDecide && <DecisionForm theCase={theCase} onDecided={onChanged} />}
+
+          {(decision || !canDecide) && (
+            <div className="card">
+              <h2>{canDecide ? 'Förra beslutet' : 'Beslut'}</h2>
+              {decision ? (
+                <>
+                  <p className="decision-summary">
+                    {outcomeLabels[decision.outcome]} · {typeLabels[decision.type]} · Polestar betalar{' '}
+                    {formatAmount(decision.approvedAmount)}
+                  </p>
+                  <p>Motivering: {decision.motivation}</p>
+                  <p className="muted">
+                    Beslutat {formatDate(decision.decidedAt)} av {decision.handlerName}
+                  </p>
+                  {theCase.status === 'AwaitingTeamLeader' && (
+                    <p className="info">Beloppet är över 20 000 kr och väntar på teamledarens godkännande.</p>
+                  )}
+                  {theCase.status === 'Submitted' && (
+                    <p className="info">
+                      Teamledaren skickade tillbaka beslutet. Läs kommentaren i historiken.
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p className="muted">Inget beslut än.</p>
+              )}
+            </div>
+          )}
         </div>
 
         <div>

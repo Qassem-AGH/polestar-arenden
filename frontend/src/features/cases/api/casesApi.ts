@@ -1,5 +1,5 @@
 import { apiFetch } from '../../../api/client'
-import type { Case, CaseDetails, CaseRequest } from '../../../api/types'
+import type { Case, CaseDetails, CaseRequest, DecisionRequest, DecisionResponse } from '../../../api/types'
 
 // Anropen för ärenden. Samma endpoints som i PolestarArenden.Api.http.
 
@@ -21,4 +21,8 @@ export function updateCase(id: number, request: CaseRequest): Promise<Case> {
 
 export function deleteCase(id: number): Promise<void> {
   return apiFetch<void>(`/api/cases/${id}`, { method: 'DELETE' })
+}
+
+export function decide(caseId: number, request: DecisionRequest): Promise<DecisionResponse> {
+  return apiFetch<DecisionResponse>(`/api/cases/${caseId}/decision`, { method: 'POST', body: request })
 }

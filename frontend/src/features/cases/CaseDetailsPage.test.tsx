@@ -97,4 +97,16 @@ describe('CaseDetailsPage', () => {
     expect(await screen.findByText('Inget beslut än.')).toBeInTheDocument()
     expect(screen.queryByText(/Polestar betalar/)).not.toBeInTheDocument()
   })
+
+  it('shows the decision form to the handler when the case is submitted', async () => {
+    saveSession({
+      token: 'test-token',
+      expiresAt: '2099-01-01T00:00:00Z',
+      user: { id: 3, name: 'Sara Lindberg', email: 'sara@arenden.test', role: 'Handler', workshopId: null },
+    })
+    renderPage({ ...detailsWithStatus('Submitted'), decisions: [] })
+
+    expect(await screen.findByRole('button', { name: 'Spara beslut' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /tillbaka till kön/i })).toBeInTheDocument()
+  })
 })
