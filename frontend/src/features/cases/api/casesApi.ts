@@ -1,5 +1,13 @@
 import { apiFetch } from '../../../api/client'
-import type { Case, CaseDetails, CaseRequest, DecisionRequest, DecisionResponse } from '../../../api/types'
+import type {
+  Case,
+  CaseDetails,
+  CaseRequest,
+  DecisionRequest,
+  DecisionResponse,
+  TeamLeaderApprovalRequest,
+  TeamLeaderApprovalResponse,
+} from '../../../api/types'
 
 // Anropen för ärenden. Samma endpoints som i PolestarArenden.Api.http.
 
@@ -25,4 +33,14 @@ export function deleteCase(id: number): Promise<void> {
 
 export function decide(caseId: number, request: DecisionRequest): Promise<DecisionResponse> {
   return apiFetch<DecisionResponse>(`/api/cases/${caseId}/decision`, { method: 'POST', body: request })
+}
+
+export function reviewDecision(
+  caseId: number,
+  request: TeamLeaderApprovalRequest,
+): Promise<TeamLeaderApprovalResponse> {
+  return apiFetch<TeamLeaderApprovalResponse>(`/api/cases/${caseId}/teamleader-approval`, {
+    method: 'POST',
+    body: request,
+  })
 }

@@ -1,6 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
-import { PlaceholderPage } from './components/PlaceholderPage'
 import { AuthProvider } from './features/auth/AuthProvider'
 import { LoginPage } from './features/auth/LoginPage'
 import { RequireRole } from './features/auth/RequireRole'
@@ -8,6 +7,7 @@ import { StartRedirect } from './features/auth/StartRedirect'
 import { CaseDetailsPage } from './features/cases/CaseDetailsPage'
 import { CasesPage } from './features/cases/CasesPage'
 import { NewCasePage } from './features/cases/NewCasePage'
+import { OverviewPage } from './features/overview/OverviewPage'
 import { QueuePage } from './features/queue/QueuePage'
 
 // Alla vyer i webbappen. Varje roll har sin egen startsida.
@@ -35,7 +35,7 @@ export default function App() {
               </Route>
 
               <Route element={<RequireRole roles={['TeamLeader']} />}>
-                <Route path="overview" element={<PlaceholderPage title="Översikt" />} />
+                <Route path="overview" element={<OverviewPage />} />
               </Route>
             </Route>
           </Route>

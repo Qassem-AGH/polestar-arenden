@@ -102,3 +102,13 @@ export type PendingApproval = {
   handlerName: string
   decidedAt: string
 }
+
+export type TeamLeaderApprovalRequest = {
+  action: TeamLeaderAction
+  comment: string | null
+}
+
+export type TeamLeaderApprovalResponse = {
+  caseId: number
+  status: CaseStatus
+}

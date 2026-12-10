@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asUtc, formatAmount, statusLabels, translateNote } from './labels'
+import { asUtc, formatAmount, formatDays, statusLabels, translateNote } from './labels'
 
 describe('labels', () => {
   it('shows the status in Swedish', () => {
@@ -27,5 +27,10 @@ describe('labels', () => {
     expect(translateNote('Kontrollera att felet inte beror på en olycka.')).toBe(
       'Kontrollera att felet inte beror på en olycka.',
     )
+  })
+
+  it('formats working days with a Swedish decimal comma', () => {
+    expect(formatDays(1.6)).toBe('1,6 dagar')
+    expect(formatDays(1)).toBe('1 dag')
   })
 })

@@ -50,6 +50,10 @@ export function formatAmount(amount: number): string {
   return `${amount.toLocaleString('sv-SE')} kr`
 }
 
+export function formatDays(days: number): string {
+  return `${days.toLocaleString('sv-SE', { maximumFractionDigits: 1 })} ${days === 1 ? 'dag' : 'dagar'}`
+}
+
 export function formatKm(kilometers: number): string {
   return `${kilometers.toLocaleString('sv-SE')} km`
 }
