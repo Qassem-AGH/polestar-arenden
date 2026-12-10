@@ -46,6 +46,7 @@ export function LoginPage() {
       <div className="card">
         <h1>Polestar ärenden</h1>
         <p className="subtitle">Logga in med e-post och lösenord.</p>
+        <p className="muted">Skoluppgift med påhittad data. Webbappen har ingen koppling till Polestar.</p>
 
         {error && (
           <p role="alert" className="alert">
