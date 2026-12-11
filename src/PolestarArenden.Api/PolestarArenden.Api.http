@@ -406,3 +406,82 @@ Authorization: Bearer {{login.response.body.$.token}}
 ### 42. Maria försöker ta bort Eriks ärende (ska ge 404, MB-1)
 DELETE {{host}}/api/cases/{{utkast.response.body.$.id}}
 Authorization: Bearer {{maria.response.body.$.token}}
+
+### 43. Erik skickar in ett ärende som Sara behöver veta mer om
+# @name fraga
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 45000,
+  "faultType": "Batteri",
+  "faultDescription": "Räckvidden har sjunkit kraftigt.",
+  "estimatedCost": 14500,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": true
+}
+
+### 44. Sara ber om mer information (ska ge 200 och status NeedsInfo, US-2.3)
+POST {{host}}/api/cases/{{fraga.response.body.$.id}}/request-info
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "message": "Skicka felkoden från batteritestet."
+}
+
+### 45. Sara skickar en tom text (ska ge 400)
+POST {{host}}/api/cases/{{fraga.response.body.$.id}}/request-info
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "message": ""
+}
+
+### 46. Sara ber igen fast ärendet redan ligger hos verkstaden (ska ge 409)
+POST {{host}}/api/cases/{{fraga.response.body.$.id}}/request-info
+Authorization: Bearer {{sara.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "message": "Skicka felkoden från batteritestet."
+}
+
+### 47. Erik ser vad Sara saknar i historiken (ska ge 200 och status NeedsInfo, US-1.4)
+GET {{host}}/api/cases/{{fraga.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 48. Erik kompletterar och skickar in igen (ska ge 200 och status Submitted, US-1.4)
+PUT {{host}}/api/cases/{{fraga.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 2",
+  "mileage": 45000,
+  "faultType": "Batteri",
+  "faultDescription": "Räckvidden har sjunkit kraftigt. Felkod P0A80 från batteritestet.",
+  "estimatedCost": 14500,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": true
+}
+
+### 49. Erik försöker begära mer information (ska ge 403, bara handläggare)
+POST {{host}}/api/cases/{{fraga.response.body.$.id}}/request-info
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "message": "Test"
+}
+
+### 50. Ärendet ligger i kön igen (ska ge 200)
+GET {{host}}/api/queue
+Authorization: Bearer {{sara.response.body.$.token}}

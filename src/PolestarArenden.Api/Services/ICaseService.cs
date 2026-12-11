@@ -20,4 +20,7 @@ public interface ICaseService
 
     // Bara utkast får tas bort (MB-3).
     Task DeleteAsync(int id, int workshopId);
+
+    // Handläggaren ber verkstaden om mer information. Bara inskickade ärenden (US-2.3).
+    Task<RequestInfoResponse> RequestInfoAsync(int id, RequestInfoRequest request, int handlerId);
 }

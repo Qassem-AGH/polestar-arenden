@@ -116,4 +116,32 @@ public class StatsServiceTests
         Assert.Equal(1.0, stats.AverageWorkingDays);
         Assert.Equal(100, stats.PercentWithinTarget);
     }
+
+    [Fact]
+    public void DecisionTime_TimeAtWorkshop_IsNotCounted()
+    {
+        // Inskickat måndag 10:00 och beslutat onsdag 10:00: 2 arbetsdagar.
+        // Hos verkstaden från måndag 12:00 till tisdag 12:00: 1 arbetsdag som inte räknas.
+        var changes = new List<StatsService.StatusChange>
+        {
+            new(CaseStatus.Submitted, Monday10),
+            new(CaseStatus.NeedsInfo, Monday10.AddHours(2)),
+            new(CaseStatus.Submitted, Monday10.AddDays(1).AddHours(2)),
+            new(CaseStatus.Decided, Monday10.AddDays(2)),
+        };
+
+        var days = StatsService.DecisionTime(Monday10, changes);
+
+        Assert.Equal(1.0, days!.Value, precision: 6);
+    }
+
+    [Fact]
+    public void DecisionTime_CaseNotDecided_ReturnsNull()
+    {
+        var changes = new List<StatsService.StatusChange> { new(CaseStatus.Submitted, Monday10) };
+
+        var days = StatsService.DecisionTime(Monday10, changes);
+
+        Assert.Null(days);
+    }
 }

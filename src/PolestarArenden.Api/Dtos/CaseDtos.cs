@@ -61,3 +61,13 @@ public record CaseDto(
 public record CaseEventDto(string? FromStatus, string ToStatus, string UserName, string? Note, DateTime CreatedAt);
 
 public record CaseDetailsDto(CaseDto Case, IReadOnlyList<CaseEventDto> History, IReadOnlyList<DecisionDto> Decisions);
+
+// Handläggaren skriver vad som saknas (US-2.3).
+public class RequestInfoRequest
+{
+    [Required(ErrorMessage = "Skriv vad som saknas.")]
+    [MaxLength(2000, ErrorMessage = "Texten får vara högst 2000 tecken.")]
+    public string Message { get; set; } = string.Empty;
+}
+
+public record RequestInfoResponse(int CaseId, string Status);
