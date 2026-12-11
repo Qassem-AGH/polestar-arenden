@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using PolestarArenden.Api.Data;
 using PolestarArenden.Api.Errors;
+using PolestarArenden.Api.Extensions;
 using PolestarArenden.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -47,6 +48,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 
+// Högst 5 inloggningsförsök per minut och IP-adress (se Extensions/LoginRateLimit.cs).
+builder.Services.AddLoginRateLimit();
+
 var app = builder.Build();
 
 // Skapa databasen med migreringar och lägg in testdata.
@@ -81,6 +85,7 @@ else
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
