@@ -14,7 +14,7 @@ async function fillInForm() {
 // Läser vad webbappen skickade till API:t i första anropet.
 function sentBody(fetchMock: { mock: { calls: unknown[][] } }) {
   const options = fetchMock.mock.calls[0][1] as { body: string }
-  return JSON.parse(options.body) as { submit: boolean; mileage: number; vin: string }
+  return JSON.parse(options.body) as { submit: boolean; mileage: number | null; vin: string }
 }
 
 describe('NewCasePage', () => {
@@ -60,5 +60,19 @@ describe('NewCasePage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Spara utkast' }))
 
     expect(sentBody(fetchMock).submit).toBe(false)
+  })
+
+  it('saves a draft even when required fields are empty', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ id: 1011 }), { status: 201 }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(
+      <MemoryRouter>
+        <NewCasePage />
+      </MemoryRouter>,
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Spara utkast' }))
+
+    expect(sentBody(fetchMock)).toMatchObject({ vin: '', mileage: null, submit: false })
   })
 })

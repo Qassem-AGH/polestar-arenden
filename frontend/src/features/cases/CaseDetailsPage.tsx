@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import { errorMessage } from '../../api/client'
+import { ApiError, errorMessage } from '../../api/client'
 import type { Case, CaseDetails, Role } from '../../api/types'
 import { StatusPill } from '../../components/StatusPill'
 import {
@@ -155,7 +155,7 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
             <h2>Ärendet</h2>
             <dl className="details">
               <dt>Chassinummer</dt>
-              <dd>{theCase.vin}</dd>
+              <dd>{theCase.vin || '–'}</dd>
               <dt>Bilmodell</dt>
               <dd>{theCase.carModel}</dd>
               <dt>Mätarställning</dt>
@@ -169,7 +169,7 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
               <dt>Bilen står kvar</dt>
               <dd>{theCase.carAtWorkshop ? 'Ja' : 'Nej'}</dd>
               <dt>Felbeskrivning</dt>
-              <dd>{theCase.faultDescription}</dd>
+              <dd>{theCase.faultDescription || '–'}</dd>
             </dl>
           </div>
 
@@ -219,7 +219,12 @@ function DraftActions({ theCase, onChanged }: DraftActionsProps) {
       })
       onChanged()
     } catch (err) {
-      setError(errorMessage(err))
+      // Ett utkast som saknar uppgifter kan inte skickas in (US-1.3).
+      setError(
+        err instanceof ApiError && err.status === 400
+          ? 'Utkastet saknar uppgifter. Klicka på Ändra och fyll i det som saknas.'
+          : errorMessage(err),
+      )
       setBusy(false)
     }
   }

@@ -46,16 +46,17 @@ export function formatDay(value: string): string {
   return new Date(asUtc(value)).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })
 }
 
-export function formatAmount(amount: number): string {
-  return `${amount.toLocaleString('sv-SE')} kr`
+// Ett utkast kan sakna belopp och mätarställning (US-1.3). Då visas ett streck.
+export function formatAmount(amount: number | null): string {
+  return amount === null ? '–' : `${amount.toLocaleString('sv-SE')} kr`
 }
 
 export function formatDays(days: number): string {
   return `${days.toLocaleString('sv-SE', { maximumFractionDigits: 1 })} ${days === 1 ? 'dag' : 'dagar'}`
 }
 
-export function formatKm(kilometers: number): string {
-  return `${kilometers.toLocaleString('sv-SE')} km`
+export function formatKm(kilometers: number | null): string {
+  return kilometers === null ? '–' : `${kilometers.toLocaleString('sv-SE')} km`
 }
 
 // Historiken sparar beslutet på engelska, till exempel "Approved, 32000 kr". Visa det på svenska.

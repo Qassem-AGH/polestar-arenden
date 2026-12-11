@@ -138,4 +138,25 @@ public class CaseServiceTests
         var firstEvent = Assert.Single(result.History);
         Assert.Equal("Erik Andersson", firstEvent.UserName);
     }
+
+    // ---------- Spara utkast (US-1.3) ----------
+
+    [Fact]
+    public async Task CreateAsync_DraftWithEmptyFields_SavesDraftWithoutValues()
+    {
+        var request = new CreateCaseRequest
+        {
+            CarModel = "Polestar 2",
+            FaultType = "Batteri",
+            ProposedType = CaseTypes.Warranty,
+            Submit = false,
+        };
+
+        var result = await _service.CreateAsync(request, _erik.Id, _erik.WorkshopId!.Value);
+
+        Assert.Equal(CaseStatus.Draft, result.Status);
+        Assert.Equal(string.Empty, result.Vin);
+        Assert.Null(result.Mileage);
+        Assert.Null(result.EstimatedCost);
+    }
 }

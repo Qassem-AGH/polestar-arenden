@@ -36,10 +36,10 @@ erDiagram
         string Vin "chassinummer"
         string CarModel
         int RegistrationYear "registreringsår, valfritt"
-        int Mileage
+        int Mileage "saknas i ett utkast som inte är ifyllt"
         string FaultType
         string FaultDescription
-        decimal EstimatedCost
+        decimal EstimatedCost "saknas i ett utkast som inte är ifyllt"
         string ProposedType "garanti eller goodwill"
         string DecidedType
         bool CarAtWorkshop
@@ -116,8 +116,7 @@ flowchart LR
 | GET | /api/cases | Listar ärenden. Verkstaden får bara sin egen verkstads. | Alla inloggade | US-1.2, MB-1 |
 | GET | /api/cases/{id} | Ett ärende med beslut, kommentarer, historik och riktlinjen för goodwill | Alla inloggade (verkstad bara egna, annars 404) | US-1.2, US-2.7, MB-1, MB-5 |
 | POST | /api/cases | Skapar ett ärende som utkast eller inskickat | Verkstadsrådgivare | US-1.1, US-1.3 |
-| PUT | /api/cases/{id} | Ändrar ett ärende med status Utkast eller Behöver mer information | Verkstadsrådgivare | US-1.4, MB-3 |
-| POST | /api/cases/{id}/submit | Skickar in ett utkast eller en komplettering | Verkstadsrådgivare | US-1.3, US-1.4 |
+| PUT | /api/cases/{id} | Ändrar ett utkast eller ett ärende som behöver mer information. Med `"submit": true` skickas det in. | Verkstadsrådgivare | US-1.3, US-1.4, MB-3 |
 | DELETE | /api/cases/{id} | Tar bort ett utkast. Inskickade ärenden ger 403. | Verkstadsrådgivare | MB-3 |
 | GET | /api/queue | Kön: inskickade ärenden, bilen står kvar först, sedan äldst först | Handläggare, teamledare | US-2.1 |
 | POST | /api/cases/{id}/decision | Fattar beslut med motivering | Handläggare | US-2.2, MB-2, MB-4 |

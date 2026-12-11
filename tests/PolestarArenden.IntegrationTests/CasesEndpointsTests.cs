@@ -85,6 +85,26 @@ public class CasesEndpointsTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Create_DraftWithEmptyFields_Returns201()
+    {
+        var client = await factory.CreateClientForAsync(TestUsers.Erik);
+        var request = new CreateCaseRequest
+        {
+            CarModel = "Polestar 2",
+            FaultType = "Batteri",
+            ProposedType = CaseTypes.Warranty,
+            Submit = false,
+        };
+
+        var response = await client.PostAsJsonAsync("/api/cases", request);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var created = await response.Content.ReadFromJsonAsync<CaseDto>();
+        Assert.Equal(CaseStatus.Draft, created!.Status);
+        Assert.Null(created.Mileage);
+    }
+
+    [Fact]
     public async Task Create_AsHandler_Returns403()
     {
         var client = await factory.CreateClientForAsync(TestUsers.Sara);
@@ -156,5 +176,28 @@ public class CasesEndpointsTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var response = await sara.GetAsync($"/api/cases/{draft.Id}");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Submit_DraftWithEmptyFields_Returns400()
+    {
+        var erik = await factory.CreateClientForAsync(TestUsers.Erik);
+        var request = new CreateCaseRequest
+        {
+            CarModel = "Polestar 2",
+            FaultType = "Batteri",
+            ProposedType = CaseTypes.Warranty,
+            Submit = false,
+        };
+        var createResponse = await erik.PostAsJsonAsync("/api/cases", request);
+        createResponse.EnsureSuccessStatusCode();
+        var draft = await createResponse.Content.ReadFromJsonAsync<CaseDto>();
+        request.Submit = true;
+
+        var response = await erik.PutAsJsonAsync($"/api/cases/{draft!.Id}", request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        Assert.True(problem!.Errors.ContainsKey("Vin"));
     }
 }

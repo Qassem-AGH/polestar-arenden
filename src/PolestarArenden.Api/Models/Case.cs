@@ -13,10 +13,11 @@ public class Case
 
     public string Vin { get; set; } = string.Empty;
     public string CarModel { get; set; } = string.Empty;
-    public int Mileage { get; set; }
+    // Mätarställning och kostnad är null i ett utkast där de inte är ifyllda (US-1.3).
+    public int? Mileage { get; set; }
     public string FaultType { get; set; } = string.Empty;
     public string FaultDescription { get; set; } = string.Empty;
-    public decimal EstimatedCost { get; set; }
+    public decimal? EstimatedCost { get; set; }
     public string ProposedType { get; set; } = string.Empty;
     public string? DecidedType { get; set; }
     public bool CarAtWorkshop { get; set; }

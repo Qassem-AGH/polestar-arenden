@@ -27,9 +27,11 @@ export function DecisionForm({ theCase, onDecided }: DecisionFormProps) {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
   const [busy, setBusy] = useState(false)
 
+  // Ett inskickat ärende har alltid en kostnad. Bara ett utkast kan sakna den.
+  const estimatedCost = theCase.estimatedCost ?? 0
+
   // Samma regel som i API:t: godkänt = hela kostnaden, avslaget = 0, delvis = beloppet som skrivs in.
-  const payout =
-    outcome === 'Approved' ? theCase.estimatedCost : outcome === 'Rejected' ? 0 : Number(amount) || 0
+  const payout = outcome === 'Approved' ? estimatedCost : outcome === 'Rejected' ? 0 : Number(amount) || 0
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -103,9 +105,9 @@ export function DecisionForm({ theCase, onDecided }: DecisionFormProps) {
             type="number"
             required
             min={1}
-            max={theCase.estimatedCost}
+            max={estimatedCost}
             step="any"
-            placeholder={`högst ${theCase.estimatedCost}`}
+            placeholder={`högst ${estimatedCost}`}
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
           />

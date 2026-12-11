@@ -48,7 +48,7 @@ namespace PolestarArenden.Api.Data.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<decimal>("EstimatedCost")
+                    b.Property<decimal?>("EstimatedCost")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
@@ -62,7 +62,7 @@ namespace PolestarArenden.Api.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("Mileage")
+                    b.Property<int?>("Mileage")
                         .HasColumnType("int");
 
                     b.Property<string>("ProposedType")

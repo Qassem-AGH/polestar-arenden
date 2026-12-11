@@ -485,3 +485,55 @@ Content-Type: application/json
 ### 50. Ärendet ligger i kön igen (ska ge 200)
 GET {{host}}/api/queue
 Authorization: Bearer {{sara.response.body.$.token}}
+
+### 51. Erik sparar ett utkast med bara bilmodell och feltyp (ska ge 201 och status Draft, US-1.3)
+# @name tomt
+POST {{host}}/api/cases
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "",
+  "carModel": "Polestar 3",
+  "mileage": null,
+  "faultType": "Elektronik",
+  "faultDescription": "",
+  "estimatedCost": null,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": false
+}
+
+### 52. Erik försöker skicka in utkastet utan att fylla i resten (ska ge 400 med fel för de fyra fälten)
+PUT {{host}}/api/cases/{{tomt.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "",
+  "carModel": "Polestar 3",
+  "mileage": null,
+  "faultType": "Elektronik",
+  "faultDescription": "",
+  "estimatedCost": null,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": true
+}
+
+### 53. Erik fyller i det som saknas och skickar in (ska ge 200 och status Submitted)
+PUT {{host}}/api/cases/{{tomt.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "vin": "ABCDE12345FGH6789",
+  "carModel": "Polestar 3",
+  "mileage": 31000,
+  "faultType": "Elektronik",
+  "faultDescription": "Mittskärmen startar om flera gånger per dag.",
+  "estimatedCost": 7400,
+  "proposedType": "Warranty",
+  "carAtWorkshop": false,
+  "submit": true
+}
