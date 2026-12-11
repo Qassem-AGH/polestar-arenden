@@ -1,7 +1,8 @@
 import { Link, useNavigate } from 'react-router'
 import type { CaseRequest } from '../../api/types'
 import { createCase } from './api/casesApi'
-import { CaseForm, emptyCaseForm } from './components/CaseForm'
+import { emptyCaseForm } from './caseFormValues'
+import { CaseForm } from './components/CaseForm'
 
 // Vy 3: Nytt ärende (US-1.1). "Spara utkast" sparar med status Utkast och "Skicka in" med status Inskickat.
 export function NewCasePage() {

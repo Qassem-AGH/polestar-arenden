@@ -26,10 +26,11 @@ export type Case = {
   workshopName: string
   vin: string
   carModel: string
-  mileage: number
+  // Null i ett utkast där fältet inte är ifyllt (US-1.3).
+  mileage: number | null
   faultType: string
   faultDescription: string
-  estimatedCost: number
+  estimatedCost: number | null
   proposedType: CaseType
   carAtWorkshop: boolean
   createdAt: string

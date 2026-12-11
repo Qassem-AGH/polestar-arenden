@@ -2,7 +2,8 @@ import { Link, useNavigate, useParams } from 'react-router'
 import type { CaseDetails, CaseRequest } from '../../api/types'
 import { useLoad } from '../../shared/useLoad'
 import { getCase, updateCase } from './api/casesApi'
-import { CaseForm, caseToForm } from './components/CaseForm'
+import { caseToForm } from './caseFormValues'
+import { CaseForm } from './components/CaseForm'
 import { latestInfoRequest } from './latestInfoRequest'
 
 // Ändra ett utkast (US-1.3) eller komplettera ett ärende som behöver mer information (US-1.4).

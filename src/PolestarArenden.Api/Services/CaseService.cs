@@ -26,14 +26,15 @@ public class CaseService(AppDbContext db) : ICaseService
     }
 
     // Samma fält används när ett ärende skapas och när det ändras.
+    // I ett utkast kan fält saknas (US-1.3). En tom text sparas som "" och ett tomt tal som null.
     private static void CopyFields(CreateCaseRequest request, Case target)
     {
-        target.Vin = request.Vin.Trim().ToUpperInvariant();
+        target.Vin = request.Vin?.Trim().ToUpperInvariant() ?? string.Empty;
         target.CarModel = request.CarModel.Trim();
-        target.Mileage = request.Mileage!.Value;
+        target.Mileage = request.Mileage;
         target.FaultType = request.FaultType.Trim();
-        target.FaultDescription = request.FaultDescription.Trim();
-        target.EstimatedCost = request.EstimatedCost!.Value;
+        target.FaultDescription = request.FaultDescription?.Trim() ?? string.Empty;
+        target.EstimatedCost = request.EstimatedCost;
         target.ProposedType = request.ProposedType;
         target.CarAtWorkshop = request.CarAtWorkshop;
     }

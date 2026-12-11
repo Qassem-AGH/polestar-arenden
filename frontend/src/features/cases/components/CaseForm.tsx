@@ -1,48 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { ApiError, errorMessage } from '../../../api/client'
-import type { Case, CaseRequest, CaseType } from '../../../api/types'
+import type { CaseRequest } from '../../../api/types'
 import { FieldError } from '../../../components/FieldError'
 import { firstError } from '../../../shared/fieldErrors'
-
-const carModels = ['Polestar 2', 'Polestar 3', 'Polestar 4']
-const faultTypes = ['Batteri', 'Laddning', 'Drivlina', 'Elektronik', 'Kaross', 'Övrigt']
-
-// Fälten är text medan man skriver. De görs om till siffror när formuläret skickas.
-export type CaseFormValues = {
-  vin: string
-  carModel: string
-  mileage: string
-  faultType: string
-  estimatedCost: string
-  proposedType: CaseType
-  faultDescription: string
-  carAtWorkshop: boolean
-}
-
-export const emptyCaseForm: CaseFormValues = {
-  vin: '',
-  carModel: carModels[0],
-  mileage: '',
-  faultType: faultTypes[0],
-  estimatedCost: '',
-  proposedType: 'Warranty',
-  faultDescription: '',
-  carAtWorkshop: false,
-}
-
-// Ett sparat ärende som startvärden när verkstaden ändrar eller kompletterar det.
-export function caseToForm(theCase: Case): CaseFormValues {
-  return {
-    vin: theCase.vin,
-    carModel: theCase.carModel,
-    mileage: String(theCase.mileage),
-    faultType: theCase.faultType,
-    estimatedCost: String(theCase.estimatedCost),
-    proposedType: theCase.proposedType,
-    faultDescription: theCase.faultDescription,
-    carAtWorkshop: theCase.carAtWorkshop,
-  }
-}
+import { carModels, faultTypes, type CaseFormValues } from '../caseFormValues'
 
 type CaseFormProps = {
   initial: CaseFormValues
@@ -100,7 +61,9 @@ export function CaseForm({ initial, saveLabel, note, onSave }: CaseFormProps) {
   }
 
   return (
-    <form className="card" onSubmit={handleSubmit}>
+    // noValidate: API:t kontrollerar fälten. Webbläsaren ska inte stoppa ett utkast där fält saknas (US-1.3).
+    // Fälten har ändå required, så att skärmläsare säger vilka fält som krävs när ärendet skickas in.
+    <form className="card" noValidate onSubmit={handleSubmit}>
       {error && (
         <p role="alert" className="alert">
           {error}

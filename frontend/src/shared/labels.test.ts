@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asUtc, formatAmount, formatDays, statusLabels, translateNote } from './labels'
+import { asUtc, formatAmount, formatDays, formatKm, statusLabels, translateNote } from './labels'
 
 describe('labels', () => {
   it('shows the status in Swedish', () => {
@@ -8,6 +8,11 @@ describe('labels', () => {
 
   it('formats amounts with a space between thousands and "kr"', () => {
     expect(formatAmount(32000)).toMatch(/^32\s000 kr$/)
+  })
+
+  it('shows a dash when a draft has no amount or mileage', () => {
+    expect(formatAmount(null)).toBe('–')
+    expect(formatKm(null)).toBe('–')
   })
 
   it('adds Z to a time without time zone', () => {
