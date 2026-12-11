@@ -23,9 +23,14 @@ public class ApiFactory : WebApplicationFactory<Program>
         builder.UseEnvironment("Development");
 
         // Testerna ska börja med en tom databas, utan demoärenden.
+        // Testerna loggar in många gånger, så gränsen för inloggningsförsök är hög här.
         // Läggs till sist, så att den vinner över appsettings.json.
         builder.ConfigureAppConfiguration((_, config) =>
-            config.AddInMemoryCollection(new Dictionary<string, string?> { ["SeedDemoData"] = "false" }));
+            config.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["SeedDemoData"] = "false",
+                ["LoginRateLimit:PermitLimit"] = "1000",
+            }));
 
         builder.ConfigureTestServices(services =>
         {

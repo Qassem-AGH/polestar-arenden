@@ -537,3 +537,12 @@ Content-Type: application/json
   "carAtWorkshop": false,
   "submit": true
 }
+
+### 54. Gräns för inloggning: kör den här 6 gånger i rad inom en minut (1–5 ger 401, 6 ger 429)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "erik@goteborg.verkstad.test",
+  "password": "fel"
+}
