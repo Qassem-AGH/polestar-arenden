@@ -5,6 +5,8 @@ import type {
   CaseRequest,
   DecisionRequest,
   DecisionResponse,
+  RequestInfoRequest,
+  RequestInfoResponse,
   TeamLeaderApprovalRequest,
   TeamLeaderApprovalResponse,
 } from '../../../api/types'
@@ -43,4 +45,8 @@ export function reviewDecision(
     method: 'POST',
     body: request,
   })
+}
+
+export function requestInfo(caseId: number, request: RequestInfoRequest): Promise<RequestInfoResponse> {
+  return apiFetch<RequestInfoResponse>(`/api/cases/${caseId}/request-info`, { method: 'POST', body: request })
 }

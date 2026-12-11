@@ -112,3 +112,12 @@ export type TeamLeaderApprovalResponse = {
   caseId: number
   status: CaseStatus
 }
+
+export type RequestInfoRequest = {
+  message: string
+}
+
+export type RequestInfoResponse = {
+  caseId: number
+  status: CaseStatus
+}
