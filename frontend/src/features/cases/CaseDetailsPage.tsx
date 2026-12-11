@@ -17,7 +17,9 @@ import { useLoad } from '../../shared/useLoad'
 import { startPaths, useAuth } from '../auth/authContext'
 import { deleteCase, getCase, updateCase } from './api/casesApi'
 import { DecisionForm } from './components/DecisionForm'
+import { RequestInfoForm } from './components/RequestInfoForm'
 import { TeamLeaderReview } from './components/TeamLeaderReview'
+import { latestInfoRequest } from './latestInfoRequest'
 
 const backLabels: Record<Role, string> = {
   WorkshopAdvisor: 'Tillbaka till ärenden',
@@ -74,6 +76,9 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
   // Teamledaren granskar beslut över 20 000 kr (US-3.2).
   const canReview = role === 'TeamLeader' && theCase.status === 'AwaitingTeamLeader'
 
+  // Vad handläggaren saknar, när ärendet ligger hos verkstaden (US-2.3, US-1.4).
+  const infoRequest = theCase.status === 'NeedsInfo' ? latestInfoRequest(history) : undefined
+
   return (
     <>
       <div className="title-row">
@@ -94,9 +99,27 @@ function CaseDetailsView({ details, role, onChanged }: CaseDetailsViewProps) {
             <DraftActions theCase={theCase} onChanged={onChanged} />
           )}
 
-          {canDecide && <DecisionForm theCase={theCase} onDecided={onChanged} />}
+          {infoRequest && (
+            <div className="card">
+              <h2>Handläggaren behöver mer information</h2>
+              <p className="info">{infoRequest.note}</p>
+              <p className="muted">
+                {infoRequest.userName} · {formatDate(infoRequest.createdAt)}
+              </p>
+              {role === 'WorkshopAdvisor' ? (
+                <Link to={`/cases/${theCase.id}/edit`} className="button">
+                  Komplettera ärendet
+                </Link>
+              ) : (
+                <p className="muted">Ärendet kommer tillbaka till kön när verkstaden har kompletterat det.</p>
+              )}
+            </div>
+          )}
 
-          {(decision || !canDecide) && (
+          {canDecide && <DecisionForm theCase={theCase} onDecided={onChanged} />}
+          {canDecide && <RequestInfoForm theCase={theCase} onRequested={onChanged} />}
+
+          {(decision || (!canDecide && !infoRequest)) && (
             <div className="card">
               <h2>{canDecide ? 'Förra beslutet' : canReview ? 'Handläggarens beslut' : 'Beslut'}</h2>
               {decision ? (
@@ -173,7 +196,7 @@ type DraftActionsProps = {
   onChanged: () => void
 }
 
-// Ett utkast kan skickas in eller tas bort. Ett inskickat ärende kan inte det (MB-3).
+// Ett utkast kan ändras, skickas in eller tas bort. Ett inskickat ärende kan inte det (MB-3).
 function DraftActions({ theCase, onChanged }: DraftActionsProps) {
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
@@ -229,6 +252,9 @@ function DraftActions({ theCase, onChanged }: DraftActionsProps) {
         <button type="button" className="button button-secondary" disabled={busy} onClick={removeDraft}>
           Ta bort utkast
         </button>
+        <Link to={`/cases/${theCase.id}/edit`} className="button button-secondary">
+          Ändra
+        </Link>
         <button type="button" className="button" disabled={busy} onClick={submitDraft}>
           Skicka in
         </button>

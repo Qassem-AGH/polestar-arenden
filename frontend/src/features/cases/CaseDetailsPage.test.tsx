@@ -107,7 +107,33 @@ describe('CaseDetailsPage', () => {
     renderPage({ ...detailsWithStatus('Submitted'), decisions: [] })
 
     expect(await screen.findByRole('button', { name: 'Spara beslut' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Begär mer information' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /tillbaka till kön/i })).toBeInTheDocument()
+  })
+
+  it('shows the workshop what the handler needs and a link to complete the case', async () => {
+    const details = detailsWithStatus('NeedsInfo')
+    renderPage({
+      ...details,
+      decisions: [],
+      history: [
+        ...details.history,
+        {
+          fromStatus: 'Submitted',
+          toStatus: 'NeedsInfo',
+          userName: 'Sara Lindberg',
+          note: 'Skicka felkoden från batteritestet.',
+          createdAt: '2026-12-02T10:00:00',
+        },
+      ],
+    })
+
+    expect(await screen.findByText('Handläggaren behöver mer information')).toBeInTheDocument()
+    expect(screen.getByText('Skicka felkoden från batteritestet.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Komplettera ärendet' })).toHaveAttribute(
+      'href',
+      '/cases/1002/edit',
+    )
   })
 
   it('lets the team leader approve or send back a decision over 20 000 kr', async () => {

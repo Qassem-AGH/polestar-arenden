@@ -163,4 +163,30 @@ public class CaseService(AppDbContext db) : ICaseService
         db.Cases.Remove(theCase);
         await db.SaveChangesAsync();
     }
+
+    public async Task<RequestInfoResponse> RequestInfoAsync(int id, RequestInfoRequest request, int handlerId)
+    {
+        // Handläggare ser inte utkast, så ett utkast räknas som att ärendet inte finns.
+        var theCase = await db.Cases.SingleOrDefaultAsync(c => c.Id == id && c.Status != CaseStatus.Draft)
+            ?? throw new NotFoundException("Ärendet finns inte.");
+
+        if (theCase.Status != CaseStatus.Submitted)
+            throw new ConflictException("Det går bara att begära mer information om ett inskickat ärende.");
+
+        // Texten sparas i historiken. Verkstaden ser den när den öppnar ärendet (US-1.4).
+        db.CaseEvents.Add(new CaseEvent
+        {
+            CaseId = theCase.Id,
+            UserId = handlerId,
+            FromStatus = theCase.Status,
+            ToStatus = CaseStatus.NeedsInfo,
+            Note = request.Message.Trim(),
+            CreatedAt = DateTime.UtcNow,
+        });
+
+        theCase.Status = CaseStatus.NeedsInfo;
+        await db.SaveChangesAsync();
+
+        return new RequestInfoResponse(theCase.Id, theCase.Status);
+    }
 }

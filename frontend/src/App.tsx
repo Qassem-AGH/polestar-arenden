@@ -6,6 +6,7 @@ import { RequireRole } from './features/auth/RequireRole'
 import { StartRedirect } from './features/auth/StartRedirect'
 import { CaseDetailsPage } from './features/cases/CaseDetailsPage'
 import { CasesPage } from './features/cases/CasesPage'
+import { EditCasePage } from './features/cases/EditCasePage'
 import { NewCasePage } from './features/cases/NewCasePage'
 import { OverviewPage } from './features/overview/OverviewPage'
 import { QueuePage } from './features/queue/QueuePage'
@@ -28,6 +29,7 @@ export default function App() {
               <Route element={<RequireRole roles={['WorkshopAdvisor']} />}>
                 <Route path="cases" element={<CasesPage />} />
                 <Route path="cases/new" element={<NewCasePage />} />
+                <Route path="cases/:id/edit" element={<EditCasePage />} />
               </Route>
 
               <Route element={<RequireRole roles={['Handler']} />}>

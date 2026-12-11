@@ -84,6 +84,15 @@ public class CasesController(
         return Ok(result);
     }
 
+    // POST /api/cases/1001/request-info – handläggaren ber verkstaden om mer information (US-2.3)
+    [HttpPost("{id:int}/request-info")]
+    [Authorize(Roles = Roles.Handler)]
+    public async Task<ActionResult<RequestInfoResponse>> RequestInfo(int id, RequestInfoRequest request)
+    {
+        var result = await caseService.RequestInfoAsync(id, request, User.GetUserId());
+        return Ok(result);
+    }
+
     // POST /api/cases/1001/teamleader-approval – teamledaren godkänner eller skickar tillbaka (US-3.2)
     [HttpPost("{id:int}/teamleader-approval")]
     [Authorize(Roles = Roles.TeamLeader)]

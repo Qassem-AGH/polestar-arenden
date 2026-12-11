@@ -14,6 +14,7 @@ public class CaseServiceUpdateDeleteTests
     private readonly CaseService _service;
     private readonly User _erik;
     private readonly User _maria;
+    private readonly User _sara;
 
     public CaseServiceUpdateDeleteTests()
     {
@@ -27,6 +28,7 @@ public class CaseServiceUpdateDeleteTests
         _service = new CaseService(_db);
         _erik = _db.Users.Single(u => u.Email == "erik@goteborg.verkstad.test");
         _maria = _db.Users.Single(u => u.Email == "maria@molndal.verkstad.test");
+        _sara = _db.Users.Single(u => u.Email == "sara@arenden.test");
     }
 
     private static CreateCaseRequest Request(bool submit, decimal estimatedCost = 14500m) => new()
@@ -88,11 +90,9 @@ public class CaseServiceUpdateDeleteTests
     {
         var id = await CreateAsync(submit: true);
 
-        // Handläggaren ber om mer information. US-2.3 är inte byggd än, så vi sätter statusen direkt.
-        var theCase = _db.Cases.Single(c => c.Id == id);
-        theCase.Status = CaseStatus.NeedsInfo;
-        _db.SaveChanges();
-        var firstSubmittedAt = theCase.SubmittedAt;
+        // Handläggaren ber om mer information (US-2.3).
+        await _service.RequestInfoAsync(id, new RequestInfoRequest { Message = "Skicka en bild på felkoden." }, _sara.Id);
+        var firstSubmittedAt = _db.Cases.Single(c => c.Id == id).SubmittedAt;
 
         var result = await _service.UpdateAsync(id, Request(submit: true), _erik.Id, _erik.WorkshopId!.Value);
 
