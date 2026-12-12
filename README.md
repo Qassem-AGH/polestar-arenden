@@ -19,7 +19,7 @@ Inlämningsuppgift 1, Kunskapskontroll 1. Fiktivt case inspirerat av Polestar oc
 
 ### Webbappen live
 
-**https://qassem-arenden.runasp.net**
+**http://qassem-arenden.runasp.net**
 
 Logga in med ett av testkontona nedan. Knapparna under "Testa som" fyller i e-post och lösenord. Webbappen är en skoluppgift och har ingen koppling till Polestar.
 
@@ -103,7 +103,7 @@ npm run format:check
 - `npm run build` lägger webbappen i API:ts `wwwroot`. API:t skickar `index.html` för alla adresser som inte börjar med `/api`, så att React Router fungerar när man laddar om sidan.
 - API:t publiceras med Web Deploy från Visual Studio. Migreringarna körs när API:t startar.
 - Connection string och JWT-nyckel ligger i `appsettings.Production.json`. Filen finns bara på min dator och på servern, aldrig i Git. Publiceringsprofilen finns inte heller i Git.
-- I produktion används HSTS och omdirigering till HTTPS.
+- I produktion används HSTS och omdirigering till HTTPS. På MonsterASP:s gratisplan aktiverar supporten certifikatet. Det är beställt men inte aktiverat än, så länken ovan använder http.
 - Planen var Azure, men Azure for Students kunde inte bekräfta mitt student-id. Därför valde jag MonsterASP.NET, som har en gratisplan utan kreditkort.
 
 ### Inte byggt
