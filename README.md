@@ -19,7 +19,7 @@ Inlämningsuppgift 1, Kunskapskontroll 1. Fiktivt case inspirerat av Polestar oc
 
 ### Webbappen live
 
-**http://qassem-arenden.runasp.net**
+**https://qassem-arenden.runasp.net**
 
 Logga in med ett av testkontona nedan. Knapparna under "Testa som" fyller i e-post och lösenord. Webbappen är en skoluppgift och har ingen koppling till Polestar.
 
@@ -105,6 +105,15 @@ npm run format:check
 - Connection string och JWT-nyckel ligger i `appsettings.Production.json`. Filen finns bara på min dator och på servern, aldrig i Git. Publiceringsprofilen finns inte heller i Git.
 - I produktion används HSTS och omdirigering till HTTPS.
 - Planen var Azure, men Azure for Students kunde inte bekräfta mitt student-id. Därför valde jag MonsterASP.NET, som har en gratisplan utan kreditkort.
+
+### Inte byggt
+
+Alla Must-stories är byggda. US-2.4, US-2.5, US-2.6, US-2.7, US-3.3 och MB-5 är inte byggda. Mer om det i [Reflektion](docs/reflektion.md).
+
+### Säkerhet och reflektion
+
+- [Säkerhet](docs/sakerhet.md)
+- [Reflektion](docs/reflektion.md)
 
 ## Länkar
 
