@@ -34,7 +34,7 @@ Lösenord sparas aldrig som text, bara som hash. `PasswordHasher` i ASP.NET Core
 
 ## HTTPS
 
-Den publicerade webbappen använder HTTPS. I produktion används också HSTS och omdirigering till HTTPS. På MonsterASP:s gratisplan var det supporten som aktiverade certifikatet.
+I produktion används HSTS och omdirigering till HTTPS. På MonsterASP:s gratisplan är det supporten som aktiverar certifikatet. Det är beställt men inte aktiverat än, så den publicerade webbappen körs på http så länge. Utan HTTPS skickas lösenord och token okrypterade, men kontona och datan är påhittade.
 
 ## Data
 
